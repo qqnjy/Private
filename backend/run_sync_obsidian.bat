@@ -1,7 +1,14 @@
 @echo off
-chcp 65001 >nul
-echo 正在從 Supabase 同步粉絲團數據到 Obsidian...
-cd /d "c:\Users\winniexue\.gemini\antigravity-ide\scratch\IGS\粉絲團數據追蹤\backend"
-call venv\Scripts\activate
-python sync_obsidian.py
-timeout /t 5
+setlocal
+cd /d "%~dp0"
+if errorlevel 1 exit /b 1
+set PYTHONUTF8=1
+set PYTHONIOENCODING=utf-8
+if not exist "%~dp0logs" mkdir "%~dp0logs"
+call "%~dp0venv\Scripts\activate.bat"
+echo ================================================= >> "%~dp0logs\sync_obsidian.log"
+echo [START] %DATE% %TIME% >> "%~dp0logs\sync_obsidian.log"
+python "%~dp0sync_obsidian.py" >> "%~dp0logs\sync_obsidian.log" 2>&1
+set RC=%ERRORLEVEL%
+echo [END] %DATE% %TIME% exitcode=%RC% >> "%~dp0logs\sync_obsidian.log"
+exit /b %RC%
