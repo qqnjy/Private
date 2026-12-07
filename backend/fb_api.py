@@ -933,3 +933,207 @@ def platform_overlap_summary(brand: str, week_start: str, week_end: str) -> str:
            if reused == 0 else "")
     )
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# Facebook Stories (限時動態)
+#
+# Stories are NOT part of the /posts edge and carry their own insight metrics.
+# The usual post metrics (post_impressions, …) are rejected on a story; the
+# ones that work are story_media_view (瀏覽次數), story_total_media_view_unique
+# (瀏覽者) and story_interaction (回覆＋分享＋輕量回應). They keep returning
+# values long after the story is archived, so a week can be refetched at any
+# time — nothing has to be captured within the 24h window.
+#
+# 口徑 warning: a story's 瀏覽者／瀏覽次數 ratio runs ~0.90–0.98, while a Feed
+# photo's is ~0.65. Story numbers must never be added to or averaged with Feed
+# numbers; they get their own section.
+# ---------------------------------------------------------------------------
+
+_STORY_METRICS = "story_media_view,story_total_media_view_unique,story_interaction"
+
+# The /stories edge does not return every story the page published: stories
+# shared from an album ("多媒體") post are missing from it, confirmed against
+# Business Suite. Anything the edge cannot see is topped up from this file,
+# filled in by hand from Business Suite 貼文與限時動態總覽.
+_STORY_MANUAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "story_manual.json")
+
+
+def _manual_stories(brand_name: str, start_date: str, end_date: str) -> list[dict]:
+    try:
+        import json
+        with open(_STORY_MANUAL, encoding="utf-8") as fh:
+            rows = json.load(fh)
+    except Exception:
+        return []
+    out = []
+    for r in rows:
+        if (r.get("brand") or "").strip() != brand_name.strip():
+            continue
+        day = str(r.get("created_at") or "")[:10]
+        if not (start_date <= day <= end_date):
+            continue
+        out.append({
+            "id": f"manual:{r.get('created_at')}",
+            "media_id": None,
+            "platform": "fb_story",
+            "media_type": r.get("media_type") or "album",
+            "created_at": str(r.get("created_at")),
+            "permalink": None,
+            "total_views": r.get("total_views") or 0,
+            "unique_viewers": r.get("unique_viewers") or 0,
+            "engagement": r.get("engagement") or 0,
+            "_manual": True,
+        })
+    return out
+
+
+def fetch_fb_stories(page_id: str, page_token: str, start_date: str, end_date: str,
+                     brand_name: str = "") -> list[dict]:
+    """FB stories published in [start_date, end_date] (Taipei dates, inclusive).
+
+    The /stories edge has no since/until filter and returns newest-first, so we
+    page until we run past the window. limit must stay <= 50 — the edge errors
+    out ("reduce the amount of data") at 100 and returns an empty list.
+    """
+    if not page_token:
+        return []
+    try:
+        start_ts = int(datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=_TAIPEI).timestamp())
+        end_ts = int(datetime.strptime(end_date, "%Y-%m-%d").replace(tzinfo=_TAIPEI).timestamp()) + 86400
+    except ValueError:
+        return []
+
+    raw: list[dict] = []
+    params = {
+        "access_token": page_token,
+        "fields": "media_id,media_type,status,creation_time,post_id,url",
+        "since": start_date,
+        "until": (datetime.strptime(end_date, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d"),
+        "limit": 50,
+    }
+    url = f"{GRAPH}/{page_id}/stories"
+    for _ in range(20):  # hard stop; the edge holds only a few hundred stories
+        try:
+            page = httpx.get(url, params=params, timeout=20.0).json()
+        except Exception:
+            break
+        data = page.get("data") or []
+        if not data:
+            break
+        raw.extend(data)
+        if any(int(s.get("creation_time") or 0) < start_ts for s in data):
+            break  # paged past the start of the window
+        nxt = (page.get("paging") or {}).get("next")
+        if not nxt:
+            break
+        url, params = nxt, {}
+
+    stories = []
+    for s in raw:
+        ts = int(s.get("creation_time") or 0)
+        if not (start_ts <= ts < end_ts):
+            continue
+        sid = s.get("post_id")
+        if not sid:
+            continue
+        views = viewers = interactions = 0
+        try:
+            ins = _get(f"{sid}/insights", {"access_token": page_token, "metric": _STORY_METRICS})
+            vals = {d["name"]: (d.get("values") or [{}])[0].get("value")
+                    for d in (ins.get("data") or [])}
+            views = vals.get("story_media_view") or 0
+            viewers = vals.get("story_total_media_view_unique") or 0
+            interactions = vals.get("story_interaction") or 0
+        except Exception:
+            pass
+        stories.append({
+            "id": sid,
+            "media_id": s.get("media_id"),
+            "platform": "fb_story",
+            "media_type": s.get("media_type"),
+            "created_at": datetime.fromtimestamp(ts, _TAIPEI).isoformat(),
+            "permalink": s.get("url"),
+            "total_views": views,
+            "unique_viewers": viewers,
+            "engagement": interactions,
+        })
+    seen = {s["created_at"][:16] for s in stories}
+    for m in _manual_stories(brand_name, start_date, end_date):
+        if m["created_at"][:16] not in seen:
+            stories.append(m)
+    stories.sort(key=lambda x: x["created_at"])
+    return stories
+
+
+def _story_totals(stories: list[dict]) -> dict:
+    n = len(stories)
+    views = sum(s.get("total_views") or 0 for s in stories)
+    viewers = sum(s.get("unique_viewers") or 0 for s in stories)
+    eng = sum(s.get("engagement") or 0 for s in stories)
+    return {
+        "count": n,
+        "views": views,
+        "viewers": viewers,
+        "engagement": eng,
+        "avg_view": round(views / n, 1) if n else 0,
+        "viewer_ratio": round(viewers / views, 3) if views else 0,
+    }
+
+
+def story_summary(brand_name: str, week_start: str, week_end: str) -> str:
+    """限時動態 block for the weekly report, with the previous week for context.
+
+    Returns "" when the page published no stories in either week, so the
+    section simply does not appear rather than printing a row of zeros.
+    """
+    page = find_page_by_brand(brand_name)
+    if not page or not page.get("page_token"):
+        return ""
+
+    prev_start = (datetime.strptime(week_start, "%Y-%m-%d") - timedelta(days=7)).strftime("%Y-%m-%d")
+    prev_end = (datetime.strptime(week_end, "%Y-%m-%d") - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    cur = fetch_fb_stories(page["page_id"], page["page_token"], week_start, week_end, brand_name)
+    prev = fetch_fb_stories(page["page_id"], page["page_token"], prev_start, prev_end, brand_name)
+    if not cur and not prev:
+        return ""
+
+    c, p = _story_totals(cur), _story_totals(prev)
+
+    def delta(now, was):
+        if not was:
+            return "（上週無資料）"
+        return f"（{(now - was) / was * 100:+.1f}%）"
+
+    lines = ["【FB 限時動態（系統自動計算，與貼文口徑不同，不可相加）】"]
+    lines.append(
+        f"  本週 {c['count']} 則：總瀏覽次數 {c['views']:,}{delta(c['views'], p['views'])}、"
+        f"總瀏覽者 {c['viewers']:,}、互動 {c['engagement']} 次"
+    )
+    lines.append(
+        f"  平均每則 {c['avg_view']:,.0f} 瀏覽次數；上週 {p['count']} 則、"
+        f"總瀏覽次數 {p['views']:,}、平均每則 {p['avg_view']:,.0f}"
+    )
+    if c["views"]:
+        lines.append(
+            f"  瀏覽者／瀏覽次數 = {c['viewer_ratio']:.2f}，代表幾乎每個看到的人只看一次，"
+            f"與 Feed 圖片的約 0.65 是不同口徑"
+        )
+    for s in sorted(cur, key=lambda x: x.get("total_views") or 0, reverse=True)[:3]:
+        when = s["created_at"][5:16].replace("T", " ")
+        lines.append(
+            f"  TOP {when}：{s['total_views']:,} 瀏覽次數／{s['unique_viewers']:,} 瀏覽者、"
+            f"互動 {s['engagement']} 次"
+        )
+    n_manual = sum(1 for s in cur if s.get("_manual"))
+    if n_manual:
+        lines.append(
+            f"  ※ 其中 {n_manual} 則由 Business Suite 手動補登：Graph API 的 /stories 不回傳相簿"
+            f"（多媒體）貼文轉發的限動，未補登會短計。"
+        )
+    lines.append(
+        "  ※ 限動互動僅含回覆、分享與輕量回應，不含留言與按讚，數值天生遠低於貼文，"
+        "不可與貼文互動率相比。限動瀏覽次數亦不可併入貼文總觀看數。"
+    )
+    return "\n".join(lines)

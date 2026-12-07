@@ -646,6 +646,22 @@ def api_generate_report(req: ReportRequestExt):
         except Exception as bl_err:
             print(f"baseline block failed: {bl_err}")
 
+        # 限動 goes in verbatim too. Its 瀏覽者／瀏覽次數 ratio is ~0.93 against
+        # ~0.65 for a Feed photo, so the model must not be left free to average
+        # the two or fold story views into the post totals.
+        try:
+            from fb_api import story_summary as _story
+            st = _story(req.brand_name, req.start_date, req.end_date) if req.end_date else ""
+            if st and outline:
+                body = [l.strip() for l in st.split("\n")[1:] if l.strip()]
+                block = ("二之五、 限時動態成效（Facebook，系統自動計算）\n"
+                         + "\n".join(f"•\t{l}" for l in body) + "\n\n")
+                marker = "三、 後續規劃"
+                outline = (outline.replace(marker, block + marker, 1)
+                           if marker in outline else outline + "\n\n" + block.rstrip())
+        except Exception as st_err:
+            print(f"story block failed: {st_err}")
+
         try:
             from fb_api import scheduling_gap_lines
             gaps = scheduling_gap_lines(req.brand_name, req.end_date) if req.end_date else []
