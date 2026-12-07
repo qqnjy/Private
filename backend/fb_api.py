@@ -909,6 +909,15 @@ def platform_overlap_summary(brand: str, week_start: str, week_end: str) -> str:
     if not ig:
         return ""
 
+    # IG often carries a FB video a day or two later, which lands it in the
+    # next week. Comparing only against this week's FB posts scored those as
+    # "IG 原生" — in W49 both supposed natives were W48 FB videos reposted.
+    # Compare against the previous week's FB posts as well.
+    prev_s = (datetime.strptime(week_start, "%Y-%m-%d") - timedelta(days=7)).strftime("%Y-%m-%d")
+    prev_e = (datetime.strptime(week_end, "%Y-%m-%d") - timedelta(days=7)).strftime("%Y-%m-%d")
+    prev = (get_cached_posts(brand, prev_s, prev_e) or {}).get("fb") or []
+    fb = fb + prev
+
     def norm(s):
         return _re.sub(r"[#＃\s\W]+", "", s or "")[:120]
 
