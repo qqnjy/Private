@@ -997,6 +997,61 @@ def _manual_stories(brand_name: str, start_date: str, end_date: str) -> list[dic
     return out
 
 
+# Story history. The /stories edge still answers for weeks long past, so the
+# baseline below could be refetched every run -- but that is ~70 insight calls
+# for a 12-week trailing window and makes report generation crawl. Weekly
+# totals are therefore cached here once and topped up as each week is reported.
+# Rebuild or extend it with: python backfill_stories.py
+_STORY_HISTORY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "story_history.json")
+
+
+def _load_story_history() -> dict:
+    try:
+        import json
+        with open(_STORY_HISTORY, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def save_story_week(brand_name: str, week_start: str, totals: dict) -> None:
+    """Record one week's story totals so later reports can draw a baseline."""
+    import json
+    hist = _load_story_history()
+    hist.setdefault(brand_name, {})[week_start] = {
+        k: totals.get(k) for k in ("count", "views", "viewers", "engagement")
+    }
+    try:
+        os.makedirs(os.path.dirname(_STORY_HISTORY), exist_ok=True)
+        with open(_STORY_HISTORY, "w", encoding="utf-8") as fh:
+            json.dump(hist, fh, ensure_ascii=False, indent=1, sort_keys=True)
+    except Exception as err:
+        print(f"story history write failed: {err}")
+
+
+def story_baseline(brand_name: str, week_start: str, weeks: int = 8) -> dict:
+    """Mean of the `weeks` recorded weeks before week_start.
+
+    A per-week mean of 平均每則 would weight a 2-story week the same as a
+    12-story one, so 平均每則 is recomputed from the pooled totals instead.
+    """
+    hist = (_load_story_history().get(brand_name) or {})
+    keys = sorted(k for k in hist if k < week_start)[-weeks:]
+    if not keys:
+        return {}
+    n = len(keys)
+    count = sum(hist[k].get("count") or 0 for k in keys)
+    views = sum(hist[k].get("views") or 0 for k in keys)
+    return {
+        "weeks": n,
+        "first": keys[0],
+        "last": keys[-1],
+        "avg_count": round(count / n, 1),
+        "avg_views": round(views / n),
+        "avg_view_per_story": round(views / count) if count else 0,
+    }
+
+
 def fetch_fb_stories(page_id: str, page_token: str, start_date: str, end_date: str,
                      brand_name: str = "") -> list[dict]:
     """FB stories published in [start_date, end_date] (Taipei dates, inclusive).
@@ -1109,6 +1164,11 @@ def story_summary(brand_name: str, week_start: str, week_end: str) -> str:
         return ""
 
     c, p = _story_totals(cur), _story_totals(prev)
+    # Record before reading the baseline, so the baseline (strictly < week_start)
+    # is unaffected by this week's own numbers.
+    base = story_baseline(brand_name, week_start)
+    save_story_week(brand_name, prev_start, p)
+    save_story_week(brand_name, week_start, c)
 
     def delta(now, was):
         if not was:
@@ -1124,6 +1184,19 @@ def story_summary(brand_name: str, week_start: str, week_end: str) -> str:
         f"  平均每則 {c['avg_view']:,.0f} 瀏覽次數；上週 {p['count']} 則、"
         f"總瀏覽次數 {p['views']:,}、平均每則 {p['avg_view']:,.0f}"
     )
+    if base:
+        wk_delta = ((c["avg_view"] - base["avg_view_per_story"]) / base["avg_view_per_story"] * 100
+                    if base["avg_view_per_story"] else 0)
+        lines.append(
+            f"  近 {base['weeks']} 週基準（{base['first'][5:]}～{base['last'][5:]} 起算）："
+            f"每週平均 {base['avg_count']} 則、每週總瀏覽次數 {base['avg_views']:,}、"
+            f"每則平均 {base['avg_view_per_story']:,} 瀏覽次數；本週每則 {c['avg_view']:,.0f}"
+            f"（{wk_delta:+.1f}%）"
+        )
+        lines.append(
+            "  ※ 單週則數起伏大（活動週可達 12 則、平常週 2 則），只比上週容易失真，"
+            "請以基準線判斷趨勢。"
+        )
     if c["views"]:
         lines.append(
             f"  瀏覽者／瀏覽次數 = {c['viewer_ratio']:.2f}，代表幾乎每個看到的人只看一次，"
