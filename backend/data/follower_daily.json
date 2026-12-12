@@ -1850,6 +1850,20 @@
     },
     {
       "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 13,
+      "unfollows": 11,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 85,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-12",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -3705,6 +3719,20 @@
     },
     {
       "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 5,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-12",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -5560,6 +5588,20 @@
     },
     {
       "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 37,
+      "unfollows": 39,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 15,
+      "unfollows": 22,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-12",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -7415,6 +7457,20 @@
     },
     {
       "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 28,
+      "unfollows": 19,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 3,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-12",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -9270,6 +9326,20 @@
     },
     {
       "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 30,
+      "unfollows": 10,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 14,
+      "unfollows": 19,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-12",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -11125,6 +11195,20 @@
     },
     {
       "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-12",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -12980,13 +13064,27 @@
     },
     {
       "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 9,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-12",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
       "project": "tmd"
     }
   ],
-  "updated_at": "2026-12-12T09:11:25.727302+08:00",
+  "updated_at": "2026-12-13T07:42:41.428202+08:00",
   "reporting_windows": {
     "fb": "Meta daily buckets",
     "ig": "Asia/Taipei calendar day"
@@ -12994,38 +13092,38 @@
   "version": 2,
   "project_status": {
     "tmd": {
-      "updated_at": "2026-12-12T09:11:18.758271+08:00",
-      "last_attempt": "2026-12-12T09:11:18.758271+08:00",
+      "updated_at": "2026-12-13T07:42:38.339589+08:00",
+      "last_attempt": "2026-12-13T07:42:38.339589+08:00",
       "error": null
     },
     "mjstar31": {
-      "updated_at": "2026-12-12T09:11:19.675553+08:00",
-      "last_attempt": "2026-12-12T09:11:19.675553+08:00",
+      "updated_at": "2026-12-13T07:42:38.832977+08:00",
+      "last_attempt": "2026-12-13T07:42:38.832977+08:00",
       "error": null
     },
     "donut": {
-      "updated_at": "2026-12-12T09:11:20.753666+08:00",
-      "last_attempt": "2026-12-12T09:11:20.753666+08:00",
+      "updated_at": "2026-12-13T07:42:39.308219+08:00",
+      "last_attempt": "2026-12-13T07:42:39.308219+08:00",
       "error": null
     },
     "panther": {
-      "updated_at": "2026-12-12T09:11:21.729747+08:00",
-      "last_attempt": "2026-12-12T09:11:21.729747+08:00",
+      "updated_at": "2026-12-13T07:42:39.741945+08:00",
+      "last_attempt": "2026-12-13T07:42:39.741945+08:00",
       "error": null
     },
     "partygo": {
-      "updated_at": "2026-12-12T09:11:23.531262+08:00",
-      "last_attempt": "2026-12-12T09:11:23.531262+08:00",
+      "updated_at": "2026-12-13T07:42:40.152135+08:00",
+      "last_attempt": "2026-12-13T07:42:40.152135+08:00",
       "error": null
     },
     "slam888": {
-      "updated_at": "2026-12-12T09:11:24.579999+08:00",
-      "last_attempt": "2026-12-12T09:11:24.579999+08:00",
+      "updated_at": "2026-12-13T07:42:40.718682+08:00",
+      "last_attempt": "2026-12-13T07:42:40.718682+08:00",
       "error": null
     },
     "hoyeah": {
-      "updated_at": "2026-12-12T09:11:25.727236+08:00",
-      "last_attempt": "2026-12-12T09:11:25.727236+08:00",
+      "updated_at": "2026-12-13T07:42:41.428169+08:00",
+      "last_attempt": "2026-12-13T07:42:41.428169+08:00",
       "error": null
     }
   }
