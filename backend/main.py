@@ -636,7 +636,12 @@ def api_generate_report(req: ReportRequestExt):
         try:
             from fb_api import baseline_summary as _bls
             bl_txt = _bls(req.brand_name, req.start_date, req.end_date) if req.end_date else ""
-            if bl_txt and outline and "行事曆" not in outline:
+            # The guard used to be `"行事曆" not in outline`, meant to avoid a
+            # duplicate section if the model wrote one itself. But 行事曆 is an
+            # ordinary word: in W51 the notes said「行事曆導入以來最高」, the
+            # model echoed it, and the whole 二之三 block was dropped silently.
+            # Match the heading, not a word that can appear in running text.
+            if bl_txt and outline and "二之三、" not in outline:
                 body = [l.strip() for l in bl_txt.split("\n")[1:] if l.strip()]
                 block = ("二之三、 行事曆／GEO 導入後對照（依凍結基準自動計算）\n"
                          + "\n".join(f"•\t{l}" for l in body) + "\n\n")
