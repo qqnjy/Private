@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, Settings, Activity, CalendarDays, PieChart, FileText, Sparkles, FileEdit } from 'lucide-react';
+import { LayoutDashboard, Users, Settings, Activity, CalendarDays, PieChart, FileText, Sparkles, FileEdit, AtSign } from 'lucide-react';
 
 export default function Layout({ children }) {
   const location = useLocation();
@@ -9,6 +9,7 @@ export default function Layout({ children }) {
     { name: '單一帳號分析', path: '/platforms', icon: <Activity size={20} /> },
     { name: '追蹤增減', path: '/followers', icon: <Users size={20} /> },
     { name: '競品分析', path: '/competitors', icon: <PieChart size={20} /> },
+    { name: 'Threads 小號', path: '/alts', icon: <AtSign size={20} /> },
     { name: '小編行事曆', path: '/calendar', icon: <CalendarDays size={20} /> },
     { name: '追蹤清單管理', path: '/manage', icon: <Users size={20} /> },
     { name: '本週貼文成效', path: '/posts', icon: <Sparkles size={20} /> },

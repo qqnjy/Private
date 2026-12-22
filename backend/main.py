@@ -5,6 +5,7 @@ from urllib.parse import quote
 from scraper import parse_followers
 from pydantic import BaseModel
 import contextlib
+import json
 import os
 from datetime import datetime, timedelta
 from models import supabase
@@ -725,3 +726,81 @@ def api_generate_ppt(req: PptRequest):
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ---------------------------------------------------------------- 小號分頁
+ALT_TAG = "小號"
+
+
+@app.get("/api/alts")
+def get_alt_accounts(days: int = 30):
+    """Daily follower history for the Threads side accounts.
+
+    Kept apart from /api/targets because these are tracked for their own sake
+    and should not land in the brand totals.
+    """
+    targets = [t for t in supabase.table("targets").select("*").execute().data
+               if ALT_TAG in (t.get("tags") or "")]
+    if not targets:
+        return {"accounts": [], "dates": []}
+
+    tids = [t["id"] for t in targets]
+    records = supabase.table("records").select("*").in_("target_id", tids) \
+        .order("scraped_at").execute().data
+
+    def taipei_day(ts: str) -> str:
+        # stored as UTC; the scrape runs 08:00 Taipei, so the date must be
+        # shifted or every morning's row lands on the previous day
+        return (datetime.fromisoformat(ts.replace("Z", "+00:00"))
+                + timedelta(hours=8)).strftime("%Y-%m-%d")
+
+    # last reading of each day wins — the job can run more than once
+    by_target: dict[int, dict[str, int]] = {tid: {} for tid in tids}
+    for r in records:
+        by_target[r["target_id"]][taipei_day(r["scraped_at"])] = r["followers"]
+
+    # 最近瀏覽次數 shows on the profile only to a logged-in viewer, so the
+    # logged-out scrape cannot see it; it is filled in by set_alt_views.py.
+    views_store = {}
+    views_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "data", "alt_views.json")
+    if os.path.exists(views_path):
+        try:
+            with open(views_path, encoding="utf-8") as f:
+                views_store = json.load(f)
+        except Exception:
+            views_store = {}
+
+    all_days = sorted({d for series in by_target.values() for d in series}
+                      | {d for rows in views_store.values() for d in rows})[-days:]
+
+    accounts = []
+    for t in sorted(targets, key=lambda x: x["id"]):
+        series = by_target[t["id"]]
+        handle = (t["url"] or "").rstrip("/").split("@")[-1]
+        vseries = views_store.get(handle, {})
+        points = [{"date": d, "followers": series.get(d),
+                   "views": vseries.get(d)} for d in all_days]
+        known = [p for p in points if p["followers"] is not None]
+        latest = known[-1]["followers"] if known else None
+        prev = known[-2]["followers"] if len(known) > 1 else None
+        first7 = next((p["followers"] for p in known[-8:]), None)
+        vknown = [p for p in points if p["views"] is not None]
+        accounts.append({
+            "id": t["id"],
+            "name": (t["name"] or "").replace("小號_", ""),
+            "handle": handle,
+            "views": vknown[-1]["views"] if vknown else None,
+            "views_date": vknown[-1]["date"] if vknown else None,
+            "views_change": (vknown[-1]["views"] - vknown[-2]["views"]
+                             if len(vknown) > 1 else None),
+            "url": t["url"],
+            "followers": latest,
+            "change_1d": None if latest is None or prev is None else latest - prev,
+            "change_7d": None if latest is None or first7 is None or len(known) < 2
+                         else latest - first7,
+            "days_tracked": len(known),
+            "series": points,
+        })
+
+    return {"accounts": accounts, "dates": all_days}
