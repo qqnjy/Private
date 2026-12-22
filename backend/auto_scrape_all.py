@@ -1,8 +1,8 @@
 import os
 import asyncio
 from models import supabase
-from scraper import parse_followers
-from datetime import datetime
+from scraper import parse_followers, fetch_threads_profile
+from datetime import datetime, timedelta
 
 OBSIDIAN_VAULT_PATH = r"F:\QQN\QQN"
 OBSIDIAN_FILE_NAME = "粉絲團數據.md"
@@ -25,6 +25,36 @@ def update_obsidian_note(platform, name, followers):
     except Exception as e:
         print(f"寫入 Obsidian 失敗: {e}")
 
+
+ALT_VIEWS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "data", "alt_views.json")
+
+
+def record_alt_views(target, views):
+    """Keep 最近瀏覽次數 beside the follower history.
+
+    It lives in a file rather than the records table because that table has
+    only a followers column, and the figure is a rolling total Threads
+    recomputes rather than a daily count — one reading per day is the most
+    that is meaningful.
+    """
+    import json
+    handle = (target.get("url") or "").rstrip("/").split("@")[-1]
+    today = (datetime.utcnow() + timedelta(hours=8)).strftime("%Y-%m-%d")
+    try:
+        data = {}
+        if os.path.exists(ALT_VIEWS):
+            with open(ALT_VIEWS, encoding="utf-8") as f:
+                data = json.load(f)
+        data.setdefault(handle, {})[today] = views
+        os.makedirs(os.path.dirname(ALT_VIEWS), exist_ok=True)
+        with open(ALT_VIEWS, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2, sort_keys=True)
+        print(f"  瀏覽數 {views:,} 已記錄 ({handle})")
+    except Exception as e:
+        print(f"  瀏覽數寫入失敗 ({handle}): {e}")
+
+
 def run_all_scrapes():
     if os.name == 'nt':
         asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
@@ -45,7 +75,15 @@ def run_all_scrapes():
     for t in targets:
         print(f"正在抓取: {t['name']} ({t['platform']})")
         try:
-            followers = asyncio.run(parse_followers(t['platform'], t['url']))
+            if t['platform'] == 'threads':
+                # one render gets both numbers; 最近瀏覽次數 only comes back
+                # when threads_login.py has saved a session
+                profile = asyncio.run(fetch_threads_profile(t['url']))
+                followers = profile['followers']
+                if profile.get('views') is not None:
+                    record_alt_views(t, profile['views'])
+            else:
+                followers = asyncio.run(parse_followers(t['platform'], t['url']))
             if followers >= 0:
                 record_data = {"id": next_id, "target_id": t['id'], "followers": followers}
                 supabase.table("records").insert(record_data).execute()

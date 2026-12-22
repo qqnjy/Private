@@ -1,4 +1,5 @@
 import asyncio
+import os
 from playwright.async_api import async_playwright
 import re
 
@@ -85,18 +86,28 @@ async def parse_followers(platform: str, url: str) -> int:
             return -1
 
 
-async def parse_threads_followers(url: str) -> int:
-    """Follower count for one Threads profile.
+THREADS_STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "data", "threads_state.json")
 
-    The og:description meta tag is cheap but wrong twice over: it lags the
-    real count by a few (341 vs the 349 the page itself shows) and it rounds
-    anything large (明星3缺1 came back as a flat 25000 three days running,
-    so daily deltas were invisible). It is also served only intermittently.
-    Render the profile instead and read the number the page prints; fall
-    back to the meta tag only when the render gives nothing.
+
+async def fetch_threads_profile(url: str) -> dict:
+    """Follower count, and 最近瀏覽次數 when a saved login is available.
+
+    Two quirks drive the shape of this. First, the og:description meta tag
+    is cheap but wrong twice over: it lags the real count by a few (341 vs
+    the 349 the page itself shows) and it rounds anything large (明星3缺1
+    came back as a flat 25000 three days running, so daily deltas were
+    invisible). Render the profile instead and read the number it prints,
+    keeping the meta tag only where it is the less rounded of the two.
+
+    Second, 最近瀏覽次數 sits next to the follower count on the profile but
+    Threads renders it only for a logged-in viewer. threads_login.py saves a
+    session to data/threads_state.json; without that file the views come
+    back None and the follower count is unaffected.
     """
     url = url.replace("threads.net", "threads.com")
-    count = -1
+    count, views = -1, None
+    state = THREADS_STATE if os.path.exists(THREADS_STATE) else None
     try:
         async with async_playwright() as p:
             browser = await p.chromium.launch(headless=True)
@@ -104,6 +115,7 @@ async def parse_threads_followers(url: str) -> int:
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
                 locale="zh-TW",
+                storage_state=state,
             )
             page = await context.new_page()
             try:
@@ -115,16 +127,17 @@ async def parse_threads_followers(url: str) -> int:
                     m = re.search(r'([\d\.,]+\s*[KMBkmb]?)\s*followers', text, re.IGNORECASE)
                 if m:
                     count = parse_number_str(m.group(1).replace(" ", ""))
+                vm = re.search(r'([\d\.,]+\s*[KMBkmb萬]?)\s*次最近瀏覽次數', text)
+                if not vm:
+                    vm = re.search(r'([\d\.,]+\s*[KMBkmb]?)\s*recent views', text, re.IGNORECASE)
+                if vm:
+                    views = parse_number_str(vm.group(1).replace(" ", ""))
             finally:
                 await browser.close()
     except Exception as e:
         print(f"Threads render error: {e}")
 
-    # The two sources round differently, so take both and keep the finer one.
-    # Under 10,000 the rendered page is exact and the meta tag lags by a few
-    # (349 vs 341). At 10,000 and up the page rounds hardest — 明星3缺1 renders
-    # as 「2 萬」 while the meta tag still says 2.5萬 — so neither source wins
-    # outright; compare how coarsely each value is rounded.
+    meta = None
     try:
         import urllib.request
         req = urllib.request.Request(url.replace("threads.com", "threads.net"),
@@ -136,15 +149,22 @@ async def parse_threads_followers(url: str) -> int:
             fm = re.search(r'([\d\.,]+[KMBkmb萬]?)\s*(?:[Ff]ollowers|位粉絲)', m.group(1))
             if fm:
                 meta = parse_number_str(fm.group(1))
-                if count < 0:
-                    print("Threads: render gave nothing, used meta tag")
-                    return meta
-                if meta > 0 and _rounding_step(meta) < _rounding_step(count):
-                    print(f"Threads: meta {meta} is finer than rendered {count}")
-                    return meta
     except Exception as e:
         print(f"Threads meta fallback error: {e}")
-    return count
+
+    if meta is not None:
+        if count < 0:
+            print("Threads: render gave nothing, used meta tag")
+            count = meta
+        elif meta > 0 and _rounding_step(meta) < _rounding_step(count):
+            print(f"Threads: meta {meta} is finer than rendered {count}")
+            count = meta
+
+    return {"followers": count, "views": views, "logged_in": state is not None}
+
+
+async def parse_threads_followers(url: str) -> int:
+    return (await fetch_threads_profile(url))["followers"]
 
 
 def _rounding_step(n: int) -> int:
