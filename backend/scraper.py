@@ -53,26 +53,7 @@ async def parse_followers(platform: str, url: str) -> int:
 
             elif platform in ['threads', 'yt']:
                 if platform == 'threads':
-                    import urllib.request
-                    url = url.replace("threads.com", "threads.net")
-                    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-                    try:
-                        with urllib.request.urlopen(req, timeout=10) as response:
-                            html = response.read().decode('utf-8')
-                            match = re.search(r'<meta\s+property="og:description"\s+content="([^"]+)"', html)
-                            if match:
-                                desc = match.group(1)
-                                print(f"DEBUG: Threads desc match: {desc}")
-                                fm = re.search(r'([\d\.,]+[KMBkmb萬]?)\s*(?:[Ff]ollowers|位粉絲)', desc)
-                                if fm:
-                                    print(f"DEBUG: Threads followers match: {fm.group(1)}")
-                                    followers_count = parse_number_str(fm.group(1))
-                                else:
-                                    print("DEBUG: NO FOLLOWERS MATCH")
-                            else:
-                                print("DEBUG: NO META MATCH")
-                    except Exception as e:
-                        print(f"Threads scrape error: {e}")
+                    followers_count = await parse_threads_followers(url)
                 else:
                     async with async_playwright() as p:
                         # 啟動瀏覽器
@@ -102,6 +83,79 @@ async def parse_followers(platform: str, url: str) -> int:
         except Exception as e:
             print(f"Error scraping {url}: {e}")
             return -1
+
+
+async def parse_threads_followers(url: str) -> int:
+    """Follower count for one Threads profile.
+
+    The og:description meta tag is cheap but wrong twice over: it lags the
+    real count by a few (341 vs the 349 the page itself shows) and it rounds
+    anything large (明星3缺1 came back as a flat 25000 three days running,
+    so daily deltas were invisible). It is also served only intermittently.
+    Render the profile instead and read the number the page prints; fall
+    back to the meta tag only when the render gives nothing.
+    """
+    url = url.replace("threads.net", "threads.com")
+    count = -1
+    try:
+        async with async_playwright() as p:
+            browser = await p.chromium.launch(headless=True)
+            context = await browser.new_context(
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                           "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                locale="zh-TW",
+            )
+            page = await context.new_page()
+            try:
+                await page.goto(url, timeout=30000, wait_until="domcontentloaded")
+                await page.wait_for_timeout(3500)
+                text = await page.inner_text("body")
+                m = re.search(r'([\d\.,]+\s*[KMBkmb萬]?)\s*位粉絲', text)
+                if not m:
+                    m = re.search(r'([\d\.,]+\s*[KMBkmb]?)\s*followers', text, re.IGNORECASE)
+                if m:
+                    count = parse_number_str(m.group(1).replace(" ", ""))
+            finally:
+                await browser.close()
+    except Exception as e:
+        print(f"Threads render error: {e}")
+
+    # The two sources round differently, so take both and keep the finer one.
+    # Under 10,000 the rendered page is exact and the meta tag lags by a few
+    # (349 vs 341). At 10,000 and up the page rounds hardest — 明星3缺1 renders
+    # as 「2 萬」 while the meta tag still says 2.5萬 — so neither source wins
+    # outright; compare how coarsely each value is rounded.
+    try:
+        import urllib.request
+        req = urllib.request.Request(url.replace("threads.com", "threads.net"),
+                                     headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            html = r.read().decode('utf-8', 'ignore')
+        m = re.search(r'og:description"\s+content="([^"]+)"', html)
+        if m:
+            fm = re.search(r'([\d\.,]+[KMBkmb萬]?)\s*(?:[Ff]ollowers|位粉絲)', m.group(1))
+            if fm:
+                meta = parse_number_str(fm.group(1))
+                if count < 0:
+                    print("Threads: render gave nothing, used meta tag")
+                    return meta
+                if meta > 0 and _rounding_step(meta) < _rounding_step(count):
+                    print(f"Threads: meta {meta} is finer than rendered {count}")
+                    return meta
+    except Exception as e:
+        print(f"Threads meta fallback error: {e}")
+    return count
+
+
+def _rounding_step(n: int) -> int:
+    """How coarsely a count looks rounded: 349 -> 1, 20000 -> 10000."""
+    if n <= 0:
+        return 1
+    step = 1
+    while n % (step * 10) == 0:
+        step *= 10
+    return step
+
 
 def parse_number_str(num_str: str) -> int:
     num_str = num_str.upper().replace(',', '')
