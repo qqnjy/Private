@@ -20,6 +20,7 @@ import asyncio
 import os
 import re
 import sys
+import time
 
 from playwright.async_api import async_playwright
 
@@ -28,7 +29,14 @@ STATE = os.path.join(HERE, "data", "threads_state.json")
 PROBE = "https://www.threads.com/@tmdigs888"   # any profile with views showing
 
 
-async def login() -> int:
+async def login(minutes: int = 20) -> int:
+    """Open a window, wait for the login to happen, then save the session.
+
+    The first version asked the user to press Enter in the terminal when
+    done and timed out waiting for it — the window is where the attention
+    is, not the shell. Watch for the session cookie instead, so there is
+    nothing to come back and confirm.
+    """
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=False)
@@ -38,31 +46,45 @@ async def login() -> int:
 
         print("瀏覽器已開啟，請在視窗裡自行登入 Threads。")
         print("（密碼請自己輸入，這支程式不會讀也不會存密碼）")
-        print("登入完成後回到這裡按 Enter，最多等 10 分鐘…")
+        print(f"登入完成後不用回來按任何鍵，我會自己偵測。最多等 {minutes} 分鐘…\n")
 
-        loop = asyncio.get_event_loop()
-        try:
-            await asyncio.wait_for(loop.run_in_executor(None, sys.stdin.readline), timeout=600)
-        except asyncio.TimeoutError:
-            print("等太久了，沒有存檔。請重跑一次。")
+        deadline = time.time() + minutes * 60
+        logged_in = False
+        while time.time() < deadline:
+            try:
+                cookies = await context.cookies()
+            except Exception:
+                print("\n視窗被關掉了，沒有存檔。請重跑一次。")
+                return 1
+            if any(c["name"] == "sessionid" and c["value"] for c in cookies):
+                logged_in = True
+                break
+            left = int(deadline - time.time())
+            print(f"\r  等待登入中… 還有 {left // 60}:{left % 60:02d}   ", end="", flush=True)
+            await asyncio.sleep(3)
+
+        print()
+        if not logged_in:
+            print("時間到，還沒偵測到登入，沒有存檔。請重跑一次。")
             await browser.close()
             return 1
 
-        # confirm the session really sees the logged-in-only figure
+        print("偵測到登入，正在確認抓不抓得到瀏覽數…")
         await page.goto(PROBE, wait_until="domcontentloaded")
         await page.wait_for_timeout(4000)
         text = await page.inner_text("body")
-        ok = bool(re.search(r'[\d\.,]+\s*[KMBkmb萬]?\s*次最近瀏覽次數', text))
+        m = re.search(r'([\d\.,]+\s*[KMBkmb萬]?)\s*次最近瀏覽次數', text)
 
         await context.storage_state(path=STATE)
         await browser.close()
 
-    if ok:
+    if m:
         print(f"\n登入狀態已存到 {STATE}")
+        print(f"測試頁面讀到「{m.group(1).strip()}次最近瀏覽次數」，抓得到。")
         print("明天早上 8:00 的排程就會連瀏覽數一起抓。")
         return 0
     print(f"\n已存檔到 {STATE}，但在測試頁面上還是看不到「最近瀏覽次數」。")
-    print("可能是還沒真的登入完成，或那個帳號看不到這個欄位。先跑 --check 確認。")
+    print("先跑 python threads_login.py --check 確認。")
     return 2
 
 

@@ -156,7 +156,13 @@ async def fetch_threads_profile(url: str) -> dict:
         if count < 0:
             print("Threads: render gave nothing, used meta tag")
             count = meta
-        elif meta > 0 and _rounding_step(meta) < _rounding_step(count):
+        elif (meta > 0 and count >= 10000
+              and _rounding_step(count) > _rounding_step(meta)):
+            # Only above 10,000, where the page switches to 萬 and rounds hard
+            # (「2 萬」 against the meta tag's 2.5萬). Below that the rendered
+            # number is exact, and comparing trailing zeros picked the stale
+            # meta tag whenever a true count happened to end in 0 — 好康分享
+            # really was 350 on 12/24 and got logged as 341.
             print(f"Threads: meta {meta} is finer than rendered {count}")
             count = meta
 
