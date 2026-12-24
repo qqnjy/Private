@@ -32,3 +32,4 @@ backend/data/threads_state.json
 # Python bytecode — was tracked and kept the tree dirty
 __pycache__/
 *.pyc
+每日檢查結果.txt
