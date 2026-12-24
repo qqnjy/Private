@@ -68,14 +68,27 @@ async def parse_followers(platform: str, url: str) -> int:
                         try:
                             if platform == 'yt':
                                 # YT 用 Playwright 抓
-                                await page.goto(url, timeout=30000, wait_until="domcontentloaded")
-                                await page.wait_for_timeout(3000)
+                                await page.goto(url, timeout=40000, wait_until="domcontentloaded")
+                                await page.wait_for_timeout(4000)
+                                # inner_text("body") started coming back empty
+                                # in headless — YouTube renders the header
+                                # outside it — and every channel silently
+                                # logged as a failure from 12/16. The count is
+                                # in the served HTML either way, so read that
+                                # and keep the text as a fallback.
+                                html = await page.content()
                                 text = await page.inner_text("body")
-                                match = re.search(r'([\d\.,]+[KMBkmb萬]?)\s*(位)?訂閱者', text)
-                                if not match:
-                                    match = re.search(r'([\d\.,]+[KMBkmb]?)\s*subscribers', text, re.IGNORECASE)
-                                if match:
-                                    followers_count = parse_number_str(match.group(1))
+                                for source in (html, text):
+                                    if not source:
+                                        continue
+                                    match = re.search(r'([\d\.,]+\s*[KMBkmb萬]?)\s*(?:位)?訂閱者', source)
+                                    if not match:
+                                        match = re.search(r'([\d\.,]+\s*[KMBkmb]?)\s*subscribers',
+                                                          source, re.IGNORECASE)
+                                    if match:
+                                        followers_count = parse_number_str(
+                                            match.group(1).replace(" ", ""))
+                                        break
                         finally:
                             await browser.close()
                     
