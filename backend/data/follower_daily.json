@@ -1382,6 +1382,636 @@
     {
       "date": "2026-11-07",
       "platform": "ig",
+      "follows": 4,
+      "unfollows": 9,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 4,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "ig",
+      "follows": 10,
+      "unfollows": 0,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 9,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "ig",
+      "follows": 8,
+      "unfollows": 4,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 6,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 4,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "ig",
+      "follows": 7,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "ig",
+      "follows": 14,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 0,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 8,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 0,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "ig",
+      "follows": 6,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "fb",
+      "follows": 7,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 10,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 4,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "fb",
+      "follows": 14,
+      "unfollows": 7,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 7,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 4,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 5,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "ig",
+      "follows": 13,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "fb",
+      "follows": 10,
+      "unfollows": 9,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "ig",
+      "follows": 7,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "fb",
+      "follows": 9,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "fb",
+      "follows": 8,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "ig",
+      "follows": 6,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "ig",
+      "follows": 5,
+      "unfollows": 0,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "fb",
+      "follows": 12,
+      "unfollows": 18,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "ig",
+      "follows": 13,
+      "unfollows": 0,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "fb",
+      "follows": 18,
+      "unfollows": 7,
+      "project": "donut"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 6,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "fb",
+      "follows": 10,
+      "unfollows": 8,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "fb",
+      "follows": 7,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "fb",
+      "follows": 7,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 5,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 11,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "fb",
+      "follows": 12,
+      "unfollows": 4,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "fb",
+      "follows": 11,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 0,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 13,
+      "unfollows": 11,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 85,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "fb",
+      "follows": 9,
+      "unfollows": 15,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 18,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 8,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "ig",
+      "follows": 6,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "fb",
+      "follows": 12,
+      "unfollows": 10,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "fb",
+      "follows": 12,
+      "unfollows": 7,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 6,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 14,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "fb",
+      "follows": 8,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "ig",
+      "follows": 6,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 6,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 7,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 1,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "ig",
       "follows": null,
       "unfollows": null,
       "project": "donut"
@@ -2767,6 +3397,636 @@
     },
     {
       "date": "2026-11-07",
+      "platform": "ig",
+      "follows": 37,
+      "unfollows": 12,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "ig",
+      "follows": 8,
+      "unfollows": 6,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "ig",
+      "follows": 6,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "ig",
+      "follows": 24,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "ig",
+      "follows": 13,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "ig",
+      "follows": 8,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 0,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 5,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "ig",
+      "follows": 15,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 6,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "ig",
+      "follows": 6,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 5,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 10,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "ig",
+      "follows": 10,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 8,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 7,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "ig",
+      "follows": 8,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 5,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 8,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 0,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 8,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "ig",
+      "follows": 5,
+      "unfollows": 0,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 7,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "ig",
+      "follows": 244,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 7,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 66,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 13,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "ig",
+      "follows": 9,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "ig",
+      "follows": 15,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "ig",
+      "follows": 110,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "ig",
+      "follows": 6,
+      "unfollows": 66,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "ig",
+      "follows": 8,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 0,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 11,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 8,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "ig",
+      "follows": 7,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "ig",
+      "follows": 7,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 5,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 8,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 19,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 5,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "ig",
+      "follows": 24,
+      "unfollows": 0,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 4,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "ig",
+      "follows": 9,
+      "unfollows": 13,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "ig",
+      "follows": 5,
+      "unfollows": 11,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "ig",
+      "follows": 5,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 3,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "ig",
+      "follows": 6,
+      "unfollows": 0,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "ig",
+      "follows": 7,
+      "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-22",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -4154,6 +5414,636 @@
     {
       "date": "2026-11-07",
       "platform": "ig",
+      "follows": 19,
+      "unfollows": 26,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "fb",
+      "follows": 28,
+      "unfollows": 33,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "ig",
+      "follows": 28,
+      "unfollows": 22,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "fb",
+      "follows": 56,
+      "unfollows": 34,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "ig",
+      "follows": 23,
+      "unfollows": 24,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "fb",
+      "follows": 38,
+      "unfollows": 37,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "ig",
+      "follows": 24,
+      "unfollows": 23,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "fb",
+      "follows": 50,
+      "unfollows": 56,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "ig",
+      "follows": 79,
+      "unfollows": 24,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "fb",
+      "follows": 42,
+      "unfollows": 51,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "ig",
+      "follows": 28,
+      "unfollows": 22,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "fb",
+      "follows": 49,
+      "unfollows": 42,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "ig",
+      "follows": 22,
+      "unfollows": 19,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "fb",
+      "follows": 24,
+      "unfollows": 39,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "ig",
+      "follows": 26,
+      "unfollows": 22,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "fb",
+      "follows": 55,
+      "unfollows": 42,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "ig",
+      "follows": 24,
+      "unfollows": 26,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "fb",
+      "follows": 50,
+      "unfollows": 33,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "ig",
+      "follows": 36,
+      "unfollows": 28,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "fb",
+      "follows": 59,
+      "unfollows": 41,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "ig",
+      "follows": 52,
+      "unfollows": 33,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "fb",
+      "follows": 34,
+      "unfollows": 33,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "ig",
+      "follows": 37,
+      "unfollows": 21,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "fb",
+      "follows": 46,
+      "unfollows": 44,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "ig",
+      "follows": 11,
+      "unfollows": 22,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "fb",
+      "follows": 55,
+      "unfollows": 77,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "ig",
+      "follows": 38,
+      "unfollows": 33,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "fb",
+      "follows": 39,
+      "unfollows": 57,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "ig",
+      "follows": 20,
+      "unfollows": 14,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "fb",
+      "follows": 37,
+      "unfollows": 31,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "ig",
+      "follows": 26,
+      "unfollows": 25,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "fb",
+      "follows": 27,
+      "unfollows": 44,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "ig",
+      "follows": 22,
+      "unfollows": 28,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "fb",
+      "follows": 25,
+      "unfollows": 42,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "ig",
+      "follows": 23,
+      "unfollows": 18,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "fb",
+      "follows": 30,
+      "unfollows": 72,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "ig",
+      "follows": 15,
+      "unfollows": 26,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "fb",
+      "follows": 26,
+      "unfollows": 43,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "ig",
+      "follows": 19,
+      "unfollows": 20,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "fb",
+      "follows": 30,
+      "unfollows": 39,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "ig",
+      "follows": 15,
+      "unfollows": 16,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "fb",
+      "follows": 28,
+      "unfollows": 31,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "ig",
+      "follows": 18,
+      "unfollows": 16,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "fb",
+      "follows": 35,
+      "unfollows": 49,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "ig",
+      "follows": 22,
+      "unfollows": 36,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "fb",
+      "follows": 33,
+      "unfollows": 139,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "ig",
+      "follows": 30,
+      "unfollows": 24,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "fb",
+      "follows": 45,
+      "unfollows": 36,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "ig",
+      "follows": 27,
+      "unfollows": 19,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "fb",
+      "follows": 23,
+      "unfollows": 49,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "ig",
+      "follows": 30,
+      "unfollows": 17,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "fb",
+      "follows": 32,
+      "unfollows": 42,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "ig",
+      "follows": 12,
+      "unfollows": 23,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "fb",
+      "follows": 116,
+      "unfollows": 49,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "ig",
+      "follows": 83,
+      "unfollows": 23,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "fb",
+      "follows": 26,
+      "unfollows": 46,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "ig",
+      "follows": 17,
+      "unfollows": 25,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "fb",
+      "follows": 19,
+      "unfollows": 42,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "ig",
+      "follows": 14,
+      "unfollows": 24,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "fb",
+      "follows": 28,
+      "unfollows": 37,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "ig",
+      "follows": 35,
+      "unfollows": 21,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "fb",
+      "follows": 23,
+      "unfollows": 45,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "ig",
+      "follows": 22,
+      "unfollows": 21,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "fb",
+      "follows": 40,
+      "unfollows": 30,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "ig",
+      "follows": 19,
+      "unfollows": 24,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "fb",
+      "follows": 39,
+      "unfollows": 35,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "ig",
+      "follows": 11,
+      "unfollows": 30,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 37,
+      "unfollows": 39,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 15,
+      "unfollows": 22,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "fb",
+      "follows": 56,
+      "unfollows": 75,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "ig",
+      "follows": 30,
+      "unfollows": 25,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "fb",
+      "follows": 82,
+      "unfollows": 54,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "ig",
+      "follows": 21,
+      "unfollows": 33,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "fb",
+      "follows": 42,
+      "unfollows": 84,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "ig",
+      "follows": 23,
+      "unfollows": 41,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "fb",
+      "follows": 30,
+      "unfollows": 68,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "ig",
+      "follows": 23,
+      "unfollows": 29,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "fb",
+      "follows": 46,
+      "unfollows": 79,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "ig",
+      "follows": 19,
+      "unfollows": 19,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "fb",
+      "follows": 46,
+      "unfollows": 89,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "ig",
+      "follows": 20,
+      "unfollows": 15,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "fb",
+      "follows": 41,
+      "unfollows": 80,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "ig",
+      "follows": 14,
+      "unfollows": 30,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "fb",
+      "follows": 28,
+      "unfollows": 63,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "ig",
+      "follows": 28,
+      "unfollows": 25,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "fb",
+      "follows": 36,
+      "unfollows": 82,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "ig",
+      "follows": 13,
+      "unfollows": 24,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "fb",
+      "follows": 61,
+      "unfollows": 70,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "ig",
+      "follows": 50,
+      "unfollows": 26,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "fb",
+      "follows": 37,
+      "unfollows": 74,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "ig",
       "follows": null,
       "unfollows": null,
       "project": "mjstar31"
@@ -5539,6 +7429,636 @@
     },
     {
       "date": "2026-11-07",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "fb",
+      "follows": 38,
+      "unfollows": 25,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 6,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "fb",
+      "follows": 21,
+      "unfollows": 16,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "ig",
+      "follows": 5,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "fb",
+      "follows": 23,
+      "unfollows": 9,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "fb",
+      "follows": 24,
+      "unfollows": 22,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "fb",
+      "follows": 34,
+      "unfollows": 9,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 4,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "fb",
+      "follows": 28,
+      "unfollows": 11,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "fb",
+      "follows": 34,
+      "unfollows": 11,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 4,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "fb",
+      "follows": 33,
+      "unfollows": 9,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 3,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "fb",
+      "follows": 26,
+      "unfollows": 13,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "fb",
+      "follows": 33,
+      "unfollows": 22,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "fb",
+      "follows": 29,
+      "unfollows": 21,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "fb",
+      "follows": 18,
+      "unfollows": 11,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "fb",
+      "follows": 20,
+      "unfollows": 25,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 5,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "fb",
+      "follows": 8,
+      "unfollows": 11,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "fb",
+      "follows": 24,
+      "unfollows": 23,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "fb",
+      "follows": 33,
+      "unfollows": 18,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 5,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "fb",
+      "follows": 24,
+      "unfollows": 20,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 4,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "fb",
+      "follows": 24,
+      "unfollows": 28,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "fb",
+      "follows": 30,
+      "unfollows": 18,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "fb",
+      "follows": 29,
+      "unfollows": 16,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 4,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "fb",
+      "follows": 23,
+      "unfollows": 16,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 3,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "fb",
+      "follows": 20,
+      "unfollows": 17,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "fb",
+      "follows": 27,
+      "unfollows": 20,
+      "project": "panther"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "fb",
+      "follows": 23,
+      "unfollows": 15,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "fb",
+      "follows": 19,
+      "unfollows": 46,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "fb",
+      "follows": 25,
+      "unfollows": 16,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 6,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "fb",
+      "follows": 29,
+      "unfollows": 9,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 3,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "fb",
+      "follows": 28,
+      "unfollows": 23,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "fb",
+      "follows": 22,
+      "unfollows": 15,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 4,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "fb",
+      "follows": 20,
+      "unfollows": 14,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 3,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "fb",
+      "follows": 21,
+      "unfollows": 16,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "fb",
+      "follows": 23,
+      "unfollows": 22,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "fb",
+      "follows": 20,
+      "unfollows": 13,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 28,
+      "unfollows": 19,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 3,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "fb",
+      "follows": 35,
+      "unfollows": 21,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "fb",
+      "follows": 30,
+      "unfollows": 30,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 4,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "fb",
+      "follows": 30,
+      "unfollows": 21,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 4,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "fb",
+      "follows": 16,
+      "unfollows": 16,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "fb",
+      "follows": 24,
+      "unfollows": 28,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 4,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "fb",
+      "follows": 43,
+      "unfollows": 17,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 0,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "fb",
+      "follows": 23,
+      "unfollows": 14,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 3,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "fb",
+      "follows": 25,
+      "unfollows": 18,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "fb",
+      "follows": 20,
+      "unfollows": 17,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 4,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "fb",
+      "follows": 27,
+      "unfollows": 12,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "fb",
+      "follows": 20,
+      "unfollows": 10,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-22",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -6926,6 +9446,636 @@
     {
       "date": "2026-11-07",
       "platform": "ig",
+      "follows": 68,
+      "unfollows": 18,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "fb",
+      "follows": 67,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "ig",
+      "follows": 42,
+      "unfollows": 32,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "fb",
+      "follows": 83,
+      "unfollows": 14,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "ig",
+      "follows": 54,
+      "unfollows": 26,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "fb",
+      "follows": 82,
+      "unfollows": 29,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "ig",
+      "follows": 43,
+      "unfollows": 23,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "fb",
+      "follows": 55,
+      "unfollows": 18,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "ig",
+      "follows": 44,
+      "unfollows": 22,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "fb",
+      "follows": 76,
+      "unfollows": 29,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "ig",
+      "follows": 36,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "fb",
+      "follows": 60,
+      "unfollows": 19,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "ig",
+      "follows": 45,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "fb",
+      "follows": 67,
+      "unfollows": 12,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "ig",
+      "follows": 60,
+      "unfollows": 19,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "fb",
+      "follows": 58,
+      "unfollows": 24,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "ig",
+      "follows": 46,
+      "unfollows": 22,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "fb",
+      "follows": 58,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "ig",
+      "follows": 39,
+      "unfollows": 11,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "fb",
+      "follows": 67,
+      "unfollows": 21,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "ig",
+      "follows": 35,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "fb",
+      "follows": 229,
+      "unfollows": 34,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "ig",
+      "follows": 29,
+      "unfollows": 21,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "fb",
+      "follows": 86,
+      "unfollows": 41,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "ig",
+      "follows": 32,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "fb",
+      "follows": 62,
+      "unfollows": 22,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "ig",
+      "follows": 27,
+      "unfollows": 17,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "fb",
+      "follows": 59,
+      "unfollows": 20,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "ig",
+      "follows": 38,
+      "unfollows": 17,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "fb",
+      "follows": 48,
+      "unfollows": 20,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "ig",
+      "follows": 25,
+      "unfollows": 13,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "fb",
+      "follows": 49,
+      "unfollows": 36,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "ig",
+      "follows": 22,
+      "unfollows": 17,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "fb",
+      "follows": 51,
+      "unfollows": 18,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "ig",
+      "follows": 17,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "fb",
+      "follows": 50,
+      "unfollows": 27,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "ig",
+      "follows": 24,
+      "unfollows": 13,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "fb",
+      "follows": 40,
+      "unfollows": 18,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "ig",
+      "follows": 17,
+      "unfollows": 19,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "fb",
+      "follows": 38,
+      "unfollows": 19,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "ig",
+      "follows": 22,
+      "unfollows": 25,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "fb",
+      "follows": 36,
+      "unfollows": 19,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "ig",
+      "follows": 24,
+      "unfollows": 9,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "fb",
+      "follows": 52,
+      "unfollows": 24,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "ig",
+      "follows": 20,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "fb",
+      "follows": 56,
+      "unfollows": 30,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "ig",
+      "follows": 31,
+      "unfollows": 21,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "fb",
+      "follows": 47,
+      "unfollows": 23,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "ig",
+      "follows": 13,
+      "unfollows": 9,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "fb",
+      "follows": 36,
+      "unfollows": 44,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "ig",
+      "follows": 14,
+      "unfollows": 16,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "fb",
+      "follows": 52,
+      "unfollows": 45,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "ig",
+      "follows": 11,
+      "unfollows": 20,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "fb",
+      "follows": 44,
+      "unfollows": 24,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "ig",
+      "follows": 17,
+      "unfollows": 10,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "fb",
+      "follows": 60,
+      "unfollows": 35,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "ig",
+      "follows": 26,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "fb",
+      "follows": 33,
+      "unfollows": 12,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "ig",
+      "follows": 17,
+      "unfollows": 10,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "fb",
+      "follows": 27,
+      "unfollows": 21,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "ig",
+      "follows": 10,
+      "unfollows": 12,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "fb",
+      "follows": 39,
+      "unfollows": 10,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "ig",
+      "follows": 14,
+      "unfollows": 21,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "fb",
+      "follows": 43,
+      "unfollows": 51,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "ig",
+      "follows": 16,
+      "unfollows": 12,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "fb",
+      "follows": 40,
+      "unfollows": 20,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "ig",
+      "follows": 18,
+      "unfollows": 14,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 30,
+      "unfollows": 10,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 14,
+      "unfollows": 19,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "fb",
+      "follows": 40,
+      "unfollows": 16,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "ig",
+      "follows": 24,
+      "unfollows": 13,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "fb",
+      "follows": 34,
+      "unfollows": 14,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "ig",
+      "follows": 16,
+      "unfollows": 13,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "fb",
+      "follows": 61,
+      "unfollows": 18,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "ig",
+      "follows": 11,
+      "unfollows": 21,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "fb",
+      "follows": 25,
+      "unfollows": 13,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "ig",
+      "follows": 12,
+      "unfollows": 13,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "fb",
+      "follows": 47,
+      "unfollows": 29,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "ig",
+      "follows": 12,
+      "unfollows": 14,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "fb",
+      "follows": 59,
+      "unfollows": 34,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "ig",
+      "follows": 19,
+      "unfollows": 18,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "fb",
+      "follows": 46,
+      "unfollows": 17,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "ig",
+      "follows": 26,
+      "unfollows": 22,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "fb",
+      "follows": 53,
+      "unfollows": 32,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "ig",
+      "follows": 24,
+      "unfollows": 21,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "fb",
+      "follows": 66,
+      "unfollows": 25,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "ig",
+      "follows": 17,
+      "unfollows": 11,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "fb",
+      "follows": 42,
+      "unfollows": 9,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "ig",
+      "follows": 22,
+      "unfollows": 15,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "fb",
+      "follows": 60,
+      "unfollows": 18,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "ig",
       "follows": null,
       "unfollows": null,
       "project": "partygo"
@@ -8317,6 +11467,636 @@
       "project": "slam888"
     },
     {
+      "date": "2026-11-08",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 7,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 4,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 3,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 9,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 2,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "fb",
+      "follows": 7,
+      "unfollows": 0,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 5,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 5,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "fb",
+      "follows": 7,
+      "unfollows": 7,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 0,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 4,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 5,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 2,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 4,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 4,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 5,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 7,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 8,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 3,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 8,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 4,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 5,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 5,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 3,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "fb",
+      "follows": 8,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 5,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 4,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 4,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 11,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 8,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 9,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 8,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 11,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 8,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 9,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 11,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 9,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 5,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
       "date": "2026-08-01",
       "platform": "fb",
       "follows": 15,
@@ -9698,12 +13478,642 @@
     {
       "date": "2026-11-07",
       "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 4,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-08",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 3,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-09",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 3,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 6,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-10",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "fb",
+      "follows": 9,
+      "unfollows": 16,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-11",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "fb",
+      "follows": 9,
+      "unfollows": 8,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-12",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 8,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-13",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "fb",
+      "follows": 7,
+      "unfollows": 7,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-14",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 11,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-15",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 6,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-16",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 7,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-17",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 5,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-18",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 11,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-19",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 17,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-20",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 7,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 11,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-21",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "fb",
+      "follows": 7,
+      "unfollows": 14,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-22",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 9,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-23",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 11,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-24",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 19,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-25",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 6,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 15,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-26",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 4,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 7,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-27",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 14,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-28",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "fb",
+      "follows": 10,
+      "unfollows": 14,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-29",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 13,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 6,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 12,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 6,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-03",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 7,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-04",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 3,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-05",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 9,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-06",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 9,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-07",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 14,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-08",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 4,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-09",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 4,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-10",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 3,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 9,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-11",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 12,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-12",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 15,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-13",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 8,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-14",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 7,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-15",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "fb",
+      "follows": 6,
+      "unfollows": 19,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-16",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "fb",
+      "follows": 7,
+      "unfollows": 7,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-17",
+      "platform": "ig",
+      "follows": 2,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 14,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 2,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "fb",
+      "follows": 7,
+      "unfollows": 12,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 13,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-20",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 0,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 11,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "ig",
+      "follows": 3,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "fb",
+      "follows": 4,
+      "unfollows": 12,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-22",
+      "platform": "ig",
       "follows": null,
       "unfollows": null,
       "project": "tmd"
     }
   ],
-  "updated_at": "2026-11-08T22:47:02.897253+08:00",
+  "updated_at": "2026-12-23T23:31:29.209708+08:00",
   "reporting_windows": {
     "fb": "Meta daily buckets",
     "ig": "Asia/Taipei calendar day"
@@ -9711,38 +14121,38 @@
   "version": 2,
   "project_status": {
     "tmd": {
-      "updated_at": "2026-11-08T22:46:57.635917+08:00",
-      "last_attempt": "2026-11-08T22:46:57.635917+08:00",
+      "updated_at": "2026-12-23T23:31:20.492638+08:00",
+      "last_attempt": "2026-12-23T23:31:20.492638+08:00",
       "error": null
     },
     "mjstar31": {
-      "updated_at": "2026-11-08T22:46:58.534963+08:00",
-      "last_attempt": "2026-11-08T22:46:58.534963+08:00",
+      "updated_at": "2026-12-23T23:31:22.072041+08:00",
+      "last_attempt": "2026-12-23T23:31:22.072041+08:00",
       "error": null
     },
     "donut": {
-      "updated_at": "2026-11-08T22:46:59.278528+08:00",
-      "last_attempt": "2026-11-08T22:46:59.278528+08:00",
+      "updated_at": "2026-12-23T23:31:23.345580+08:00",
+      "last_attempt": "2026-12-23T23:31:23.345580+08:00",
       "error": null
     },
     "panther": {
-      "updated_at": "2026-11-08T22:47:00.194057+08:00",
-      "last_attempt": "2026-11-08T22:47:00.194057+08:00",
+      "updated_at": "2026-12-23T23:31:24.687454+08:00",
+      "last_attempt": "2026-12-23T23:31:24.687454+08:00",
       "error": null
     },
     "partygo": {
-      "updated_at": "2026-11-08T22:47:01.176527+08:00",
-      "last_attempt": "2026-11-08T22:47:01.176527+08:00",
+      "updated_at": "2026-12-23T23:31:26.155236+08:00",
+      "last_attempt": "2026-12-23T23:31:26.155236+08:00",
       "error": null
     },
     "slam888": {
-      "updated_at": "2026-11-08T22:47:01.932230+08:00",
-      "last_attempt": "2026-11-08T22:47:01.932230+08:00",
+      "updated_at": "2026-12-23T23:31:27.806388+08:00",
+      "last_attempt": "2026-12-23T23:31:27.806388+08:00",
       "error": null
     },
     "hoyeah": {
-      "updated_at": "2026-11-08T22:47:02.897203+08:00",
-      "last_attempt": "2026-11-08T22:47:02.897203+08:00",
+      "updated_at": "2026-12-23T23:31:29.209649+08:00",
+      "last_attempt": "2026-12-23T23:31:29.209649+08:00",
       "error": null
     }
   }
