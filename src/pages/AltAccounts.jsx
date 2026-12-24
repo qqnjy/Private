@@ -60,7 +60,7 @@ export default function AltAccounts() {
         <div>
           <h2 className="text-3xl font-bold text-[var(--text-primary)]">Threads 小號</h2>
           <p className="mt-2 text-[var(--text-secondary)]">
-            六個小號的粉絲數每天早上 8:00 自動記錄，與品牌帳號分開計算，不計入總覽的總粉絲數。
+            六個小號的粉絲數與最近瀏覽次數每天早上 8:00 自動記錄，與品牌帳號分開計算，不計入總覽的總粉絲數。
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -259,9 +259,14 @@ export default function AltAccounts() {
           </div>
 
           <p className="text-xs text-[var(--text-muted)]">
-            ※ 粉絲數每天自動抓。「最近瀏覽次數」寫在同一個位置，但 Threads 只對已登入的訪客顯示，
-            未登入抓到的頁面沒有這段，所以要用 backend/set_alt_views.py 補登，例如
-            <code className="px-1 rounded bg-[var(--bg-base)]">python set_alt_views.py 海豹影片=28萬 好康分享=6.2萬</code>。
+            ※「最近瀏覽次數」Threads 只對已登入的訪客顯示，排程靠 backend/data 裡存的登入 session 取得；
+            session 過期時這欄會停止更新，粉絲數不受影響，重跑
+            <code className="px-1 rounded bg-[var(--bg-base)]">python threads_login.py</code> 即可，
+            用 <code className="px-1 rounded bg-[var(--bg-base)]">--check</code> 可確認還有沒有效。
+            <br />
+            ※ 瀏覽數超過 1 萬之後 Threads 只顯示到兩位有效數字（28萬、6.4萬），所以大帳號的單日變化看不出來，
+            要跨過 1,000 的級距才會跳動；男女話題這種未滿 1 萬的才是精確值。
+            手動補登仍可用 <code className="px-1 rounded bg-[var(--bg-base)]">python set_alt_views.py 海豹影片=28萬</code>。
           </p>
         </>
       )}
