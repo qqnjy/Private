@@ -28,3 +28,7 @@ node_modules/
 
 # Threads session cookie — acts as the account, never commit
 backend/data/threads_state.json
+
+# Python bytecode — was tracked and kept the tree dirty
+__pycache__/
+*.pyc
