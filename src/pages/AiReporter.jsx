@@ -30,7 +30,8 @@ export default function AiReporter() {
       .then(res => res.json())
       .then(data => {
         const grouped = {};
-        data.forEach(t => {
+        // a 小號 is not a brand — keep it out of the weekly-report picker
+        data.filter(t => !(t?.tags || '').includes('小號')).forEach(t => {
           // Normalize brand name by removing platform suffixes
           let brand = t.name
              .replace(/\(THREADS\)$/i, '')

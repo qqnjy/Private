@@ -42,7 +42,9 @@ export default function Dashboard() {
     const fetchTargets = async () => {
       try {
         const res = await axios.get(`${API_BASE}/targets`);
-        const data = res.data || [];
+        // 小號 are tracked on their own page; they are not games and must not
+        // reach the selector or the totals here
+        const data = (res.data || []).filter(t => !(t?.tags || '').includes('小號'));
         setTargets(data);
         
         // 利用名稱推導出遊戲名稱，將「粉絲團」、「_IG」等字眼去除

@@ -82,6 +82,7 @@ def get_targets():
             "name": t["name"],
             "platform": t["platform"],
             "url": t["url"],
+            "tags": t.get("tags") or "",
             "latest_followers": latest["followers"] if latest else None,
             "updated_at": latest["scraped_at"] if latest else None,
             "status": scraping_status.get(t["id"], "idle")
