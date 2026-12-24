@@ -14,6 +14,8 @@ set RC=%ERRORLEVEL%
 echo [START] insights %DATE% %TIME% >> "%LOG%"
 python "%~dp0collect_follower_insights.py" >> "%LOG%" 2>&1
 set RC2=%ERRORLEVEL%
+echo [START] push views %DATE% %TIME% >> "%LOG%"
+python "%~dp0push_alt_views.py" >> "%LOG%" 2>&1
 echo [END] %DATE% %TIME% scrape=%RC% insights=%RC2% >> "%LOG%"
 if not "%RC%"=="0" exit /b %RC%
 exit /b %RC2%
