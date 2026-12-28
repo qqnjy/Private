@@ -2073,6 +2073,27 @@
       "project": "donut"
     },
     {
+      "date": "2026-12-27",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 5,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "ig",
+      "follows": 4,
+      "unfollows": 2,
+      "project": "donut"
+    },
+    {
+      "date": "2026-12-28",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "donut"
+    },
+    {
       "date": "2026-08-01",
       "platform": "fb",
       "follows": 2,
@@ -4142,6 +4163,27 @@
       "platform": "ig",
       "follows": 13,
       "unfollows": 2,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 5,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "ig",
+      "follows": 9,
+      "unfollows": 0,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2026-12-28",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
       "project": "hoyeah"
     },
     {
@@ -6217,6 +6259,27 @@
       "project": "mjstar31"
     },
     {
+      "date": "2026-12-27",
+      "platform": "fb",
+      "follows": 21,
+      "unfollows": 59,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "ig",
+      "follows": 12,
+      "unfollows": 18,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2026-12-28",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "mjstar31"
+    },
+    {
       "date": "2026-08-01",
       "platform": "fb",
       "follows": 29,
@@ -8286,6 +8349,27 @@
       "platform": "ig",
       "follows": 0,
       "unfollows": 6,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "fb",
+      "follows": 22,
+      "unfollows": 13,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "ig",
+      "follows": 1,
+      "unfollows": 1,
+      "project": "panther"
+    },
+    {
+      "date": "2026-12-28",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
       "project": "panther"
     },
     {
@@ -10361,6 +10445,27 @@
       "project": "partygo"
     },
     {
+      "date": "2026-12-27",
+      "platform": "fb",
+      "follows": 79,
+      "unfollows": 58,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "ig",
+      "follows": 29,
+      "unfollows": 6,
+      "project": "partygo"
+    },
+    {
+      "date": "2026-12-28",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "partygo"
+    },
+    {
       "date": "2026-08-01",
       "platform": "fb",
       "follows": 3,
@@ -12427,6 +12532,27 @@
     },
     {
       "date": "2026-12-26",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "fb",
+      "follows": 1,
+      "unfollows": 6,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2026-12-28",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -14503,9 +14629,30 @@
       "follows": 0,
       "unfollows": 3,
       "project": "tmd"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 12,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "ig",
+      "follows": 0,
+      "unfollows": 1,
+      "project": "tmd"
+    },
+    {
+      "date": "2026-12-28",
+      "platform": "ig",
+      "follows": null,
+      "unfollows": null,
+      "project": "tmd"
     }
   ],
-  "updated_at": "2026-12-27T23:05:35.539481+08:00",
+  "updated_at": "2026-12-29T02:35:47.750478+08:00",
   "reporting_windows": {
     "fb": "Meta daily buckets",
     "ig": "Asia/Taipei calendar day"
@@ -14513,38 +14660,38 @@
   "version": 2,
   "project_status": {
     "tmd": {
-      "updated_at": "2026-12-27T23:05:27.830616+08:00",
-      "last_attempt": "2026-12-27T23:05:27.830616+08:00",
+      "updated_at": "2026-12-29T02:35:42.960344+08:00",
+      "last_attempt": "2026-12-29T02:35:42.960344+08:00",
       "error": null
     },
     "mjstar31": {
-      "updated_at": "2026-12-27T23:05:29.282559+08:00",
-      "last_attempt": "2026-12-27T23:05:29.282559+08:00",
+      "updated_at": "2026-12-29T02:35:43.892049+08:00",
+      "last_attempt": "2026-12-29T02:35:43.892049+08:00",
       "error": null
     },
     "donut": {
-      "updated_at": "2026-12-27T23:05:30.621208+08:00",
-      "last_attempt": "2026-12-27T23:05:30.621208+08:00",
+      "updated_at": "2026-12-29T02:35:44.605011+08:00",
+      "last_attempt": "2026-12-29T02:35:44.605011+08:00",
       "error": null
     },
     "panther": {
-      "updated_at": "2026-12-27T23:05:31.916311+08:00",
-      "last_attempt": "2026-12-27T23:05:31.916311+08:00",
+      "updated_at": "2026-12-29T02:35:45.453500+08:00",
+      "last_attempt": "2026-12-29T02:35:45.453500+08:00",
       "error": null
     },
     "partygo": {
-      "updated_at": "2026-12-27T23:05:33.031197+08:00",
-      "last_attempt": "2026-12-27T23:05:33.031197+08:00",
+      "updated_at": "2026-12-29T02:35:46.137219+08:00",
+      "last_attempt": "2026-12-29T02:35:46.137219+08:00",
       "error": null
     },
     "slam888": {
-      "updated_at": "2026-12-27T23:05:34.261459+08:00",
-      "last_attempt": "2026-12-27T23:05:34.261459+08:00",
+      "updated_at": "2026-12-29T02:35:46.884862+08:00",
+      "last_attempt": "2026-12-29T02:35:46.884862+08:00",
       "error": null
     },
     "hoyeah": {
-      "updated_at": "2026-12-27T23:05:35.539422+08:00",
-      "last_attempt": "2026-12-27T23:05:35.539422+08:00",
+      "updated_at": "2026-12-29T02:35:47.750400+08:00",
+      "last_attempt": "2026-12-29T02:35:47.750400+08:00",
       "error": null
     }
   }
