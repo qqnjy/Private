@@ -468,31 +468,45 @@ def _add_top5_slide(prs, platform_label, posts, platform):
     _set_cell(tbl.cell(avg_row, 8), f"{(sum_rate / rate_count):.2f}%" if rate_count else "—", size=10, bold=True, bg=bg)
 
 
+# The content layout's body boxes are 4.07 x 1.51 in with autofit off, so each
+# column holds about two plans at a readable size. Past decks packed nine onto
+# one slide and the text simply ran outside the shape.
+PLANS_PER_SLIDE = 4
+
+
 def _add_plans_slide(prs, slides_data):
     plans = (slides_data or {}).get("plans") or []
     if not plans:
         return
-    slide = prs.slides.add_slide(prs.slide_layouts[LAYOUT_CONTENT])
-    _set_text(slide, PH_TITLE, "三、後續規劃")
-    _remove_placeholder(slide, PH_SUBTITLE)
-    _remove_placeholder(slide, PH_PICTURE)
 
-    half = (len(plans) + 1) // 2
-    body1 = []
-    body2 = []
-    for i, p in enumerate(plans, 1):
-        head = f"{i}. {p.get('platform', '')}  {p.get('title', '')}".strip()
-        target = body1 if i <= half else body2
-        target.append({"text": head, "bold": True, "size": 16, "color": BRAND_RED})
-        if p.get("detail"):
-            target.append({"text": p["detail"], "size": 12, "color": TEXT_DARK})
-        target.append({"text": "", "size": 4})
+    pages = [plans[i:i + PLANS_PER_SLIDE]
+             for i in range(0, len(plans), PLANS_PER_SLIDE)]
+    for page_no, page in enumerate(pages, 1):
+        slide = prs.slides.add_slide(prs.slide_layouts[LAYOUT_CONTENT])
+        title = "三、後續規劃"
+        if len(pages) > 1:
+            title += f"（{page_no}／{len(pages)}）"
+        _set_text(slide, PH_TITLE, title)
+        _remove_placeholder(slide, PH_SUBTITLE)
+        _remove_placeholder(slide, PH_PICTURE)
 
-    _fill_body(_ph(slide, PH_BODY1), body1)
-    if body2:
-        _fill_body(_ph(slide, PH_BODY2), body2)
-    else:
-        _remove_placeholder(slide, PH_BODY2)
+        offset = (page_no - 1) * PLANS_PER_SLIDE
+        half = (len(page) + 1) // 2
+        body1 = []
+        body2 = []
+        for i, p in enumerate(page, 1):
+            head = f"{offset + i}. {p.get('platform', '')}  {p.get('title', '')}".strip()
+            target = body1 if i <= half else body2
+            target.append({"text": head, "bold": True, "size": 16, "color": BRAND_RED})
+            if p.get("detail"):
+                target.append({"text": p["detail"], "size": 12, "color": TEXT_DARK})
+            target.append({"text": "", "size": 4})
+
+        _fill_body(_ph(slide, PH_BODY1), body1)
+        if body2:
+            _fill_body(_ph(slide, PH_BODY2), body2)
+        else:
+            _remove_placeholder(slide, PH_BODY2)
 
 
 def _add_closing_slide(prs):

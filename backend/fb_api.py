@@ -233,13 +233,14 @@ def fetch_ig_media(ig_user_id: str, since_ts: int, until_ts: int) -> list[dict]:
         reach = None
         saved = None
         views = None
+        shares = None
         total_interactions = None
         avg_watch_time = None
         try:
             # `views` works for all media types (IMAGE/VIDEO/CAROUSEL) since v21
             ins = _get(f"{m['id']}/insights", {
                 "access_token": TOKEN,
-                "metric": "reach,saved,views,total_interactions",
+                "metric": "reach,saved,views,shares,total_interactions",
             })
             for x in ins.get("data", []):
                 v = x["values"][0].get("value") if x.get("values") else None
@@ -247,6 +248,8 @@ def fetch_ig_media(ig_user_id: str, since_ts: int, until_ts: int) -> list[dict]:
                     reach = v
                 elif x["name"] == "saved":
                     saved = v
+                elif x["name"] == "shares":
+                    shares = v
                 elif x["name"] == "views":
                     views = v
                 elif x["name"] == "total_interactions":
@@ -293,6 +296,7 @@ def fetch_ig_media(ig_user_id: str, since_ts: int, until_ts: int) -> list[dict]:
             "likes": likes,
             "comments": comments,
             "saved": saved,
+            "shares": shares,
             "reach": reach,
             "views": views,
             "total_interactions": total_interactions,
