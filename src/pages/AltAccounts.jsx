@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { ExternalLink, RefreshCw } from 'lucide-react';
+import { ExternalLink, RefreshCw, Send } from 'lucide-react';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
 const fmt = (v) => (v == null ? '—' : v.toLocaleString('zh-TW'));
@@ -47,6 +47,15 @@ export default function AltAccounts() {
   const totalDelta = accounts.reduce((s, a) => s + (a.change_1d || 0), 0);
   const hasHistory = dates.length > 1;
 
+  const totalShares = accounts.reduce((s, a) => s + (a.shares || 0), 0);
+  const newShares = accounts.reduce((s, a) => s + (a.new_shares || 0), 0);
+  const hasShares = accounts.some((a) => a.shares != null);
+  // 一篇爆掉就佔掉全部，所以排行榜跨帳號一起排，而不是各帳號取前幾名
+  const topPosts = accounts
+    .flatMap((a) => (a.top_posts || []).map((p) => ({ ...p, account: a.name })))
+    .sort((x, y) => y.shares - x.shares)
+    .slice(0, 8);
+
   // 六個帳號規模差到 40 倍，同一張圖只看得到最大的那條，所以改成各自一張小圖
   const chartData = dates.map((d, i) => {
     const row = { date: md(d) };
@@ -60,7 +69,8 @@ export default function AltAccounts() {
         <div>
           <h2 className="text-3xl font-bold text-[var(--text-primary)]">Threads 小號</h2>
           <p className="mt-2 text-[var(--text-secondary)]">
-            六個小號的粉絲數與最近瀏覽次數每天早上 8:00 自動記錄，與品牌帳號分開計算，不計入總覽的總粉絲數。
+            六個小號的粉絲數、最近瀏覽次數與每篇貼文的分享（小飛機）數每天早上 8:00 自動記錄，
+            與品牌帳號分開計算，不計入總覽的總粉絲數。
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -113,6 +123,19 @@ export default function AltAccounts() {
                 {hasHistory ? deltaText(totalDelta) : '—'}
               </p>
             </div>
+            {hasShares && (
+              <div className="pl-8 border-l border-[var(--border-color)]">
+                <p className="text-sm text-[var(--text-secondary)] flex items-center gap-1.5">
+                  <Send size={13} /> 分享（小飛機）合計
+                </p>
+                <p className="text-3xl font-black text-[var(--text-primary)]">
+                  {fmt(totalShares)}
+                  <span className={`ml-2 text-base font-bold ${deltaClass(hasHistory ? newShares : null)}`}>
+                    {hasHistory ? `今日 ${deltaText(newShares)}` : ''}
+                  </span>
+                </p>
+              </div>
+            )}
             <div className="text-sm text-[var(--text-muted)]">
               最新資料日 {dates[dates.length - 1] || '—'}　｜　已累積 {dates.length} 天
             </div>
@@ -151,6 +174,23 @@ export default function AltAccounts() {
                     7 日 {deltaText(a.change_7d)}
                   </span>
                 </div>
+
+                {a.shares != null && (
+                  <div className="flex items-baseline gap-2 pt-1 border-t border-[var(--border-color)]">
+                    <span className="text-xs text-[var(--text-secondary)] flex items-center gap-1">
+                      <Send size={11} /> 分享
+                    </span>
+                    <span className="text-lg font-bold text-[var(--text-primary)]">{fmt(a.shares)}</span>
+                    {a.new_shares != null && hasHistory && (
+                      <span className={`text-xs font-semibold ${deltaClass(a.new_shares)}`}>
+                        {deltaText(a.new_shares)}
+                      </span>
+                    )}
+                    <span className="text-[11px] text-[var(--text-muted)] ml-auto">
+                      {a.post_count} 篇 · 讚 {fmt(a.likes)} · 留言 {fmt(a.comments)}
+                    </span>
+                  </div>
+                )}
 
                 <div className="flex items-baseline gap-2 pt-1 border-t border-[var(--border-color)]">
                   <span className="text-xs text-[var(--text-secondary)]">最近瀏覽次數</span>
@@ -196,11 +236,54 @@ export default function AltAccounts() {
             ))}
           </div>
 
+          {topPosts.length > 0 && (
+            <div className={`${card} overflow-hidden`}>
+              <div className="px-5 py-4 border-b border-[var(--border-color)]">
+                <h3 className="font-bold text-[var(--text-primary)]">分享最多的貼文</h3>
+                <p className="text-xs text-[var(--text-muted)] mt-1">
+                  六個帳號一起排。分享數是累計值，不是當日新增。
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-[var(--bg-base)] text-[var(--text-secondary)]">
+                      <th className="text-left px-4 py-3 font-semibold whitespace-nowrap">帳號</th>
+                      <th className="text-left px-4 py-3 font-semibold">貼文</th>
+                      <th className="text-right px-4 py-3 font-semibold whitespace-nowrap">分享</th>
+                      <th className="text-right px-4 py-3 font-semibold whitespace-nowrap">讚</th>
+                      <th className="text-right px-4 py-3 font-semibold whitespace-nowrap">留言</th>
+                      <th className="text-right px-4 py-3 font-semibold whitespace-nowrap">轉發</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {topPosts.map((p) => (
+                      <tr key={p.code} className="border-t border-[var(--border-color)]">
+                        <td className="px-4 py-2.5 text-[var(--text-secondary)] whitespace-nowrap">{p.account}</td>
+                        <td className="px-4 py-2.5 text-[var(--text-primary)] max-w-md">
+                          <a href={p.url} target="_blank" rel="noreferrer"
+                             className="hover:text-[var(--accent)] inline-flex items-start gap-1">
+                            <span className="line-clamp-1">{p.excerpt || p.code}</span>
+                            <ExternalLink size={11} className="mt-1 shrink-0" />
+                          </a>
+                        </td>
+                        <td className="px-4 py-2.5 text-right font-bold text-red-500 whitespace-nowrap">{fmt(p.shares)}</td>
+                        <td className="px-4 py-2.5 text-right text-[var(--text-secondary)] whitespace-nowrap">{fmt(p.likes)}</td>
+                        <td className="px-4 py-2.5 text-right text-[var(--text-secondary)] whitespace-nowrap">{fmt(p.comments)}</td>
+                        <td className="px-4 py-2.5 text-right text-[var(--text-secondary)] whitespace-nowrap">{fmt(p.reposts)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
           <div className={`${card} overflow-hidden`}>
             <div className="px-5 py-4 border-b border-[var(--border-color)]">
               <h3 className="font-bold text-[var(--text-primary)]">每日明細</h3>
               <p className="text-xs text-[var(--text-muted)] mt-1">
-                每格為當日粉絲數，括號為與前一日的差。空白代表當天沒抓到。
+                每格為當日粉絲數，括號為與前一日的差。空白代表當天沒抓到。分享為該日抓到的貼文累計分享數。
               </p>
             </div>
             <div className="overflow-x-auto">
@@ -239,6 +322,16 @@ export default function AltAccounts() {
                                   瀏覽 {fmt(a.series[i].views)}
                                 </div>
                               )}
+                              {a.series[i]?.posts != null && (
+                                <div className="text-[11px] text-[var(--text-muted)]">
+                                  分享 {fmt(a.series[i].posts.shares)}
+                                  {i > 0 && a.series[i].posts.new_shares > 0 && (
+                                    <span className="text-red-500 ml-1">
+                                      (+{a.series[i].posts.new_shares})
+                                    </span>
+                                  )}
+                                </div>
+                              )}
                             </td>
                           );
                         })}
@@ -267,6 +360,10 @@ export default function AltAccounts() {
             ※ 瀏覽數超過 1 萬之後 Threads 只顯示到兩位有效數字（28萬、6.4萬），所以大帳號的單日變化看不出來，
             要跨過 1,000 的級距才會跳動；男女話題這種未滿 1 萬的才是精確值。
             手動補登仍可用 <code className="px-1 rounded bg-[var(--bg-base)]">python set_alt_views.py 海豹影片=28萬</code>。
+            <br />
+            ※ 分享數不需要登入就抓得到，session 過期也會繼續更新。但只看得到個人頁當下載入的那幾篇，
+            更早的貼文滾出畫面後就不再更新，已經記錄的歷史不會消失。
+            「今日新增」是逐篇比對前一次讀數算出來的，所以舊貼文掉出清單不會被誤判成衰退。
           </p>
         </>
       )}

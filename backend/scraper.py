@@ -103,6 +103,47 @@ THREADS_STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                              "data", "threads_state.json")
 
 
+# Threads marks each action with an <svg><title>讚|回覆|轉發|分享</title>; the
+# number sits in the role=button that wraps it, and is absent (not 0) when
+# nobody has acted. Reading the icon's own label is the only unambiguous way:
+# the footer prints a bare run of numbers, so "60 3 1" could be likes 60 /
+# replies 3 / reposts 1 or likes 60 / replies 3 / shares 1 depending on which
+# icons happen to carry a count that day.
+_POSTS_JS = r"""
+() => {
+  const WANT = {'讚':'likes','Like':'likes','回覆':'comments','Reply':'comments',
+                '轉發':'reposts','Repost':'reposts','分享':'shares','Share':'shares'};
+  const out = [];
+  const seen = new Set();
+  document.querySelectorAll('div[data-pressable-container="true"]').forEach(el => {
+    const a = el.querySelector('a[href*="/post/"]');
+    if (!a) return;
+    const code = (a.getAttribute('href').match(/\/post\/([A-Za-z0-9_-]+)/) || [])[1];
+    if (!code || seen.has(code)) return;
+    const counts = {};
+    let found = 0;
+    el.querySelectorAll('[role="button"]').forEach(b => {
+      const t = b.querySelector(':scope > svg > title, :scope svg > title');
+      if (!t) return;
+      const key = WANT[t.textContent.trim()];
+      if (!key || key in counts) return;
+      const txt = (b.innerText || '').trim();
+      counts[key] = txt ? txt : '0';
+      found++;
+    });
+    if (!found) return;               // a quoted card, not one of our posts
+    seen.add(code);
+    const skip = /^(\d[\d.,]*[KM萬]?|\/|·|\d+\s*(天|小時|分鐘|秒|週)|\d{4}-\d{2}-\d{2})$/;
+    const body = (el.innerText || '').split('\n').map(s => s.trim())
+        .filter(s => s && !skip.test(s)).slice(1).join(' ');
+    out.push({code, url: 'https://www.threads.com' + a.getAttribute('href'),
+              excerpt: body.slice(0, 60), ...counts});
+  });
+  return out;
+}
+"""
+
+
 async def fetch_threads_profile(url: str) -> dict:
     """Follower count, and 最近瀏覽次數 when a saved login is available.
 
@@ -119,7 +160,7 @@ async def fetch_threads_profile(url: str) -> dict:
     back None and the follower count is unaffected.
     """
     url = url.replace("threads.net", "threads.com")
-    count, views = -1, None
+    count, views, posts = -1, None, []
     state = THREADS_STATE if os.path.exists(THREADS_STATE) else None
     try:
         async with async_playwright() as p:
@@ -145,6 +186,24 @@ async def fetch_threads_profile(url: str) -> dict:
                     vm = re.search(r'([\d\.,]+\s*[KMBkmb]?)\s*recent views', text, re.IGNORECASE)
                 if vm:
                     views = parse_number_str(vm.group(1).replace(" ", ""))
+                # Only what the profile has rendered is visible here, so scroll
+                # once for a few more posts; anything older keeps whatever was
+                # recorded while it was still on screen.
+                try:
+                    await page.mouse.wheel(0, 4000)
+                    await page.wait_for_timeout(2500)
+                    for row in await page.evaluate(_POSTS_JS):
+                        posts.append({
+                            "code": row["code"],
+                            "url": row.get("url"),
+                            "excerpt": row.get("excerpt") or "",
+                            "likes": parse_number_str(str(row.get("likes", 0))),
+                            "comments": parse_number_str(str(row.get("comments", 0))),
+                            "reposts": parse_number_str(str(row.get("reposts", 0))),
+                            "shares": parse_number_str(str(row.get("shares", 0))),
+                        })
+                except Exception as e:
+                    print(f"Threads posts error: {e}")
             finally:
                 await browser.close()
     except Exception as e:
@@ -179,7 +238,8 @@ async def fetch_threads_profile(url: str) -> dict:
             print(f"Threads: meta {meta} is finer than rendered {count}")
             count = meta
 
-    return {"followers": count, "views": views, "logged_in": state is not None}
+    return {"followers": count, "views": views, "posts": posts,
+            "logged_in": state is not None}
 
 
 async def parse_threads_followers(url: str) -> int:

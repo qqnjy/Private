@@ -55,6 +55,45 @@ def record_alt_views(target, views):
         print(f"  瀏覽數寫入失敗 ({handle}): {e}")
 
 
+ALT_POSTS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "data", "alt_posts.json")
+
+
+def record_alt_posts(target, posts):
+    """Snapshot每篇貼文的讚／留言／轉發／分享.
+
+    Shares are cumulative per post, and only the posts still rendered on the
+    profile come back each morning. Storing one row per post per day — rather
+    than a daily sum — is what makes "今天多了幾次分享" computable: a sum would
+    shrink on its own the day an old post scrolls out of reach and look like
+    a loss. Posts already recorded keep their history either way.
+    """
+    import json
+    handle = (target.get("url") or "").rstrip("/").split("@")[-1]
+    today = (datetime.utcnow() + timedelta(hours=8)).strftime("%Y-%m-%d")
+    try:
+        data = {"meta": {}, "daily": {}}
+        if os.path.exists(ALT_POSTS):
+            with open(ALT_POSTS, encoding="utf-8") as f:
+                data = json.load(f)
+        data.setdefault("meta", {}).setdefault(handle, {})
+        day = data.setdefault("daily", {}).setdefault(handle, {}).setdefault(today, {})
+        for p in posts:
+            data["meta"][handle][p["code"]] = {
+                "url": p.get("url"), "excerpt": p.get("excerpt") or "",
+                # keep the first day it was seen so new posts are identifiable
+                "first_seen": data["meta"][handle].get(p["code"], {}).get("first_seen", today),
+            }
+            day[p["code"]] = [p["likes"], p["comments"], p["reposts"], p["shares"]]
+        os.makedirs(os.path.dirname(ALT_POSTS), exist_ok=True)
+        with open(ALT_POSTS, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+        total = sum(p["shares"] for p in posts)
+        print(f"  貼文 {len(posts)} 篇、分享合計 {total:,} 已記錄 ({handle})")
+    except Exception as e:
+        print(f"  貼文寫入失敗 ({handle}): {e}")
+
+
 def run_all_scrapes():
     if os.name == 'nt':
         asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
@@ -82,6 +121,10 @@ def run_all_scrapes():
                 followers = profile['followers']
                 if profile.get('views') is not None:
                     record_alt_views(t, profile['views'])
+                # unlike 瀏覽數 these need no login, so they keep coming even
+                # after the saved session expires
+                if profile.get('posts'):
+                    record_alt_posts(t, profile['posts'])
             else:
                 followers = asyncio.run(parse_followers(t['platform'], t['url']))
             if followers >= 0:

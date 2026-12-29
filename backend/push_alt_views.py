@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Push the day's 最近瀏覽次數 so the deployed dashboard sees it.
+"""Push the day's 最近瀏覽次數 and per-post share counts to the live site.
 
-Follower counts reach the live site through Supabase, but views live in
-data/alt_views.json, which only this machine writes — the GitHub Actions
+Follower counts reach the live site through Supabase, but views and the
+per-post 讚／留言／轉發／分享 snapshots live in data/*.json, which only this
+machine writes — the GitHub Actions
 scrape has no Threads login and never fills it in. Without this step the
 views column on the deployed site freezes at whatever was last committed.
 
@@ -15,7 +16,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-TARGET = "backend/data/alt_views.json"
+TARGETS = ["backend/data/alt_views.json", "backend/data/alt_posts.json"]
 # The GitHub Action owns this one and rewrites it daily, so a local edit is
 # only in the way of the rebase; our own copy is not worth a conflict.
 THEIRS = "backend/data/follower_daily.json"
@@ -31,17 +32,19 @@ def git(*args, check=True):
 
 
 def main() -> int:
-    if not os.path.exists(os.path.join(HERE, "data", "alt_views.json")):
-        print("沒有 alt_views.json，跳過。")
+    if not any(os.path.exists(os.path.join(REPO, t)) for t in TARGETS):
+        print("沒有要推送的資料檔，跳過。")
         return 0
 
-    dirty = bool(git("diff", "--quiet", "--", TARGET, check=False).returncode)
+    # --porcelain, not diff: alt_posts.json is untracked the first time
+    dirty = bool(git("status", "--porcelain", "--", *TARGETS,
+                     check=False).stdout.strip())
     # A push that failed yesterday leaves the commit behind with a clean file,
     # so looking only at the working tree would strand it forever.
-    pending = bool(git("log", "--oneline", "origin/main..HEAD", "--", TARGET,
+    pending = bool(git("log", "--oneline", "origin/main..HEAD", "--", *TARGETS,
                        check=False).stdout.strip())
     if not dirty and not pending:
-        print("瀏覽數沒有變化，不用推。")
+        print("瀏覽數與分享數都沒有變化，不用推。")
         return 0
 
     # drop our copy of the Action's file so the rebase below has a clean tree
@@ -51,7 +54,9 @@ def main() -> int:
 
     if dirty:
         # --only keeps anything else that happens to be staged out of this commit
-        git("commit", "--only", TARGET, "-m", "Update Threads 最近瀏覽次數")
+        git("add", "--", *TARGETS)
+        git("commit", "-m", "Update Threads 最近瀏覽次數與貼文分享數",
+            "--", *TARGETS)
         print("  已 commit")
     else:
         print("  有上次沒推成功的 commit，直接補推")

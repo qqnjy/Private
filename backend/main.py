@@ -772,21 +772,75 @@ def get_alt_accounts(days: int = 30):
         except Exception:
             views_store = {}
 
+    # 讚／留言／轉發／分享 per post per day, written by auto_scrape_all.py
+    posts_store = {"meta": {}, "daily": {}}
+    posts_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "data", "alt_posts.json")
+    if os.path.exists(posts_path):
+        try:
+            with open(posts_path, encoding="utf-8") as f:
+                posts_store = json.load(f)
+        except Exception:
+            pass
+    posts_daily = posts_store.get("daily", {})
+    posts_meta = posts_store.get("meta", {})
+
     all_days = sorted({d for series in by_target.values() for d in series}
-                      | {d for rows in views_store.values() for d in rows})[-days:]
+                      | {d for rows in views_store.values() for d in rows}
+                      | {d for rows in posts_daily.values() for d in rows})[-days:]
 
     accounts = []
     for t in sorted(targets, key=lambda x: x["id"]):
         series = by_target[t["id"]]
         handle = (t["url"] or "").rstrip("/").split("@")[-1]
         vseries = views_store.get(handle, {})
+        pseries = posts_daily.get(handle, {})
+
+        def day_stats(d):
+            """Totals for one day, plus the shares that are new since the last
+            snapshot. A plain day-on-day difference of the totals would read
+            as a loss the morning an old post stops being rendered, so count
+            each post against its own previous reading instead."""
+            rows = pseries.get(d)
+            if not rows:
+                return None
+            earlier = [x for x in sorted(pseries) if x < d]
+            before = pseries.get(earlier[-1], {}) if earlier else {}
+            t = {"likes": 0, "comments": 0, "reposts": 0, "shares": 0,
+                 "posts": len(rows), "new_shares": 0}
+            for code, (lk, cm, rp, sh) in rows.items():
+                t["likes"] += lk; t["comments"] += cm
+                t["reposts"] += rp; t["shares"] += sh
+                was = before.get(code)
+                # a post seen for the first time contributes all of its shares
+                t["new_shares"] += sh - (was[3] if was else 0) if before else 0
+            return t
+
         points = [{"date": d, "followers": series.get(d),
-                   "views": vseries.get(d)} for d in all_days]
+                   "views": vseries.get(d), "posts": day_stats(d)}
+                  for d in all_days]
         known = [p for p in points if p["followers"] is not None]
         latest = known[-1]["followers"] if known else None
         prev = known[-2]["followers"] if len(known) > 1 else None
         first7 = next((p["followers"] for p in known[-8:]), None)
         vknown = [p for p in points if p["views"] is not None]
+        pknown = [p for p in points if p["posts"] is not None]
+        latest_posts = pknown[-1]["posts"] if pknown else None
+
+        top = []
+        if pknown:
+            rows = pseries[pknown[-1]["date"]]
+            for code, (lk, cm, rp, sh) in sorted(rows.items(),
+                                                 key=lambda kv: -kv[1][3])[:5]:
+                if sh <= 0:
+                    break
+                meta = posts_meta.get(handle, {}).get(code, {})
+                top.append({"code": code, "shares": sh, "likes": lk,
+                            "comments": cm, "reposts": rp,
+                            "url": meta.get("url"),
+                            "excerpt": meta.get("excerpt", ""),
+                            "first_seen": meta.get("first_seen")})
+
         accounts.append({
             "id": t["id"],
             "name": (t["name"] or "").replace("小號_", ""),
@@ -801,6 +855,13 @@ def get_alt_accounts(days: int = 30):
             "change_7d": None if latest is None or first7 is None or len(known) < 2
                          else latest - first7,
             "days_tracked": len(known),
+            "shares": latest_posts["shares"] if latest_posts else None,
+            "new_shares": latest_posts["new_shares"] if latest_posts else None,
+            "likes": latest_posts["likes"] if latest_posts else None,
+            "comments": latest_posts["comments"] if latest_posts else None,
+            "post_count": latest_posts["posts"] if latest_posts else None,
+            "posts_date": pknown[-1]["date"] if pknown else None,
+            "top_posts": top,
             "series": points,
         })
 
