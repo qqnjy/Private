@@ -2144,6 +2144,13 @@
     },
     {
       "date": "2027-01-01",
+      "platform": "fb",
+      "follows": 5,
+      "unfollows": 3,
+      "project": "donut"
+    },
+    {
+      "date": "2027-01-01",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -4289,6 +4296,13 @@
       "platform": "ig",
       "follows": 16,
       "unfollows": 1,
+      "project": "hoyeah"
+    },
+    {
+      "date": "2027-01-01",
+      "platform": "fb",
+      "follows": 0,
+      "unfollows": 0,
       "project": "hoyeah"
     },
     {
@@ -6442,6 +6456,13 @@
     },
     {
       "date": "2027-01-01",
+      "platform": "fb",
+      "follows": 21,
+      "unfollows": 30,
+      "project": "mjstar31"
+    },
+    {
+      "date": "2027-01-01",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -8587,6 +8608,13 @@
       "platform": "ig",
       "follows": 1,
       "unfollows": 3,
+      "project": "panther"
+    },
+    {
+      "date": "2027-01-01",
+      "platform": "fb",
+      "follows": 20,
+      "unfollows": 8,
       "project": "panther"
     },
     {
@@ -10740,6 +10768,13 @@
     },
     {
       "date": "2027-01-01",
+      "platform": "fb",
+      "follows": 81,
+      "unfollows": 19,
+      "project": "partygo"
+    },
+    {
+      "date": "2027-01-01",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
@@ -12885,6 +12920,13 @@
       "platform": "ig",
       "follows": null,
       "unfollows": null,
+      "project": "slam888"
+    },
+    {
+      "date": "2027-01-01",
+      "platform": "fb",
+      "follows": 2,
+      "unfollows": 2,
       "project": "slam888"
     },
     {
@@ -15038,13 +15080,20 @@
     },
     {
       "date": "2027-01-01",
+      "platform": "fb",
+      "follows": 3,
+      "unfollows": 9,
+      "project": "tmd"
+    },
+    {
+      "date": "2027-01-01",
       "platform": "ig",
       "follows": null,
       "unfollows": null,
       "project": "tmd"
     }
   ],
-  "updated_at": "2027-01-02T00:23:16.648814+08:00",
+  "updated_at": "2027-01-02T23:07:01.360980+08:00",
   "reporting_windows": {
     "fb": "Meta daily buckets",
     "ig": "Asia/Taipei calendar day"
@@ -15052,38 +15101,38 @@
   "version": 2,
   "project_status": {
     "tmd": {
-      "updated_at": "2027-01-02T00:23:08.719654+08:00",
-      "last_attempt": "2027-01-02T00:23:08.719654+08:00",
+      "updated_at": "2027-01-02T23:06:53.009118+08:00",
+      "last_attempt": "2027-01-02T23:06:53.009118+08:00",
       "error": null
     },
     "mjstar31": {
-      "updated_at": "2027-01-02T00:23:09.916212+08:00",
-      "last_attempt": "2027-01-02T00:23:09.916212+08:00",
+      "updated_at": "2027-01-02T23:06:54.348082+08:00",
+      "last_attempt": "2027-01-02T23:06:54.348082+08:00",
       "error": null
     },
     "donut": {
-      "updated_at": "2027-01-02T00:23:10.953482+08:00",
-      "last_attempt": "2027-01-02T00:23:10.953482+08:00",
+      "updated_at": "2027-01-02T23:06:55.902710+08:00",
+      "last_attempt": "2027-01-02T23:06:55.902710+08:00",
       "error": null
     },
     "panther": {
-      "updated_at": "2027-01-02T00:23:12.116928+08:00",
-      "last_attempt": "2027-01-02T00:23:12.116928+08:00",
+      "updated_at": "2027-01-02T23:06:57.558938+08:00",
+      "last_attempt": "2027-01-02T23:06:57.558938+08:00",
       "error": null
     },
     "partygo": {
-      "updated_at": "2027-01-02T00:23:13.484830+08:00",
-      "last_attempt": "2027-01-02T00:23:13.484830+08:00",
+      "updated_at": "2027-01-02T23:06:58.756210+08:00",
+      "last_attempt": "2027-01-02T23:06:58.756210+08:00",
       "error": null
     },
     "slam888": {
-      "updated_at": "2027-01-02T00:23:14.669574+08:00",
-      "last_attempt": "2027-01-02T00:23:14.669574+08:00",
+      "updated_at": "2027-01-02T23:07:00.090652+08:00",
+      "last_attempt": "2027-01-02T23:07:00.090652+08:00",
       "error": null
     },
     "hoyeah": {
-      "updated_at": "2027-01-02T00:23:16.648755+08:00",
-      "last_attempt": "2027-01-02T00:23:16.648755+08:00",
+      "updated_at": "2027-01-02T23:07:01.360922+08:00",
+      "last_attempt": "2027-01-02T23:07:01.360922+08:00",
       "error": null
     }
   }
